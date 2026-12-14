@@ -1,0 +1,1069 @@
+/* ==========================================================================
+   Flip Studio — 3D Flip Engine + 100 Unique Card Styles (.fl-001 .. .fl-100)
+   Pure CSS3 3D Transforms · Zero External Dependencies
+   ========================================================================== */
+
+/* Base 3D Scene & Card Mechanics */
+.fl-scene {
+  position: relative;
+  width: 100%;
+  max-width: 288px;
+  height: 224px;
+  perspective: 1000px;
+  cursor: pointer;
+  outline: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.fl-scene:focus-visible {
+  border-radius: 18px;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.72), 0 0 0 6px rgba(99, 102, 241, 0.22);
+}
+
+.fl-card {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+/* Default Hover / Active Flip Trigger */
+.mode-hover .fl-scene:hover .fl-card,
+.fl-scene.is-flipped .fl-card {
+  transform: rotateY(180deg);
+}
+
+/* Click-mode subtle hover feedback without overriding card 3D transforms */
+.mode-click .fl-scene {
+  transition: transform 0.2s ease;
+}
+
+.mode-click .fl-scene:not(.is-flipped):hover {
+  transform: translateY(-3px);
+}
+
+.fl-face {
+  position: absolute;
+  inset: 0;
+  border-radius: 16px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  overflow: hidden;
+  box-shadow: 0 14px 30px -12px rgba(0, 0, 0, 0.52);
+}
+
+.fl-front {
+  z-index: 2;
+  transform: rotateY(0deg);
+}
+
+.fl-back {
+  transform: rotateY(180deg);
+}
+
+/* Shared Micro-UI Primitives inside Cards */
+.f-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.f-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.f-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.f-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--font-mono, monospace);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  white-space: nowrap;
+}
+
+.f-tag {
+  font-family: var(--font-mono, monospace);
+  font-size: 10px;
+  font-weight: 600;
+  opacity: 0.82;
+}
+
+.f-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1.22;
+  letter-spacing: -0.02em;
+}
+
+.f-lg {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+.f-sub {
+  margin: 0;
+  font-size: 11.5px;
+  line-height: 1.38;
+  opacity: 0.84;
+}
+
+.f-mono {
+  font-family: var(--font-mono, monospace);
+}
+
+.f-num {
+  font-family: var(--font-mono, monospace);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.f-grid2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.f-grid3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+
+.f-kv {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: 5px 7px;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.f-kv span {
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  opacity: 0.7;
+}
+
+.f-kv strong {
+  font-family: var(--font-mono, monospace);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.f-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 11px;
+}
+
+.f-list-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 3px 0;
+  border-bottom: 1px dashed rgba(255, 255, 255, 0.14);
+}
+
+.f-list-item:last-child {
+  border-bottom: none;
+}
+
+.f-bar {
+  width: 100%;
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  overflow: hidden;
+}
+
+.f-bar-fill {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: currentColor;
+}
+
+.f-code {
+  font-family: var(--font-mono, monospace);
+  font-size: 10px;
+  line-height: 1.45;
+  padding: 7px 9px;
+  border-radius: 9px;
+  background: rgba(0, 0, 0, 0.34);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.f-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.f-chip {
+  font-family: var(--font-mono, monospace);
+  font-size: 9.5px;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.f-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 10px;
+  opacity: 0.82;
+  padding-top: 6px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.f-icon-box {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  flex-shrink: 0;
+}
+
+.f-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  display: inline-block;
+  background: #34d399;
+}
+
+/* ==========================================================================
+   CATEGORY 1: DIRECTIONAL & AXIS 3D (.fl-001 .. .fl-010)
+   ========================================================================== */
+
+/* .fl-001 Horizontal Y-Flip */
+.fl-001 { perspective: 1000px; }
+.fl-001 .fl-card { transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1); }
+.mode-hover .fl-001:hover .fl-card, .fl-001.is-flipped .fl-card { transform: rotateY(180deg); }
+.fl-001 .fl-front { background: linear-gradient(135deg, #1e3a8a, #4f46e5); color: #f8fafc; border: 1px solid rgba(165, 180, 252, 0.3); }
+.fl-001 .fl-back { background: linear-gradient(135deg, #0f172a, #1e293b); color: #e2e8f0; border: 1px solid #6366f1; transform: rotateY(180deg); }
+
+/* .fl-002 Vertical X-Flip */
+.fl-002 { perspective: 950px; }
+.fl-002 .fl-card { transition: transform 0.72s cubic-bezier(0.25, 1, 0.5, 1); }
+.mode-hover .fl-002:hover .fl-card, .fl-002.is-flipped .fl-card { transform: rotateX(180deg); }
+.fl-002 .fl-front { background: linear-gradient(160deg, #0f766e, #0ea5e9); color: #f0fdfa; border: 1px solid rgba(125, 211, 252, 0.35); }
+.fl-002 .fl-back { background: linear-gradient(160deg, #082f49, #0c4a6e); color: #e0f2fe; border: 1px solid #38bdf8; transform: rotateX(180deg); }
+
+/* .fl-003 Diagonal Axis Flip */
+.fl-003 { perspective: 1100px; }
+.fl-003 .fl-card { transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1); }
+.mode-hover .fl-003:hover .fl-card, .fl-003.is-flipped .fl-card { transform: rotate3d(1, 1, 0, 180deg); }
+.fl-003 .fl-front { background: linear-gradient(135deg, #7c2d12, #ea580c 55%, #f59e0b); color: #fff7ed; border: 1px solid rgba(253, 186, 116, 0.35); }
+.fl-003 .fl-back { background: linear-gradient(135deg, #1c1917, #431407); color: #ffedd5; border: 1px solid #fb923c; transform: rotate3d(1, 1, 0, 180deg); }
+
+/* .fl-004 Reverse Spin */
+.fl-004 { perspective: 900px; }
+.fl-004 .fl-card { transition: transform 0.76s cubic-bezier(0.33, 1, 0.68, 1); }
+.mode-hover .fl-004:hover .fl-card, .fl-004.is-flipped .fl-card { transform: rotateY(-180deg); }
+.fl-004 .fl-front { background: linear-gradient(135deg, #581c87, #db2777); color: #fdf2f8; border: 1px solid rgba(249, 168, 212, 0.3); }
+.fl-004 .fl-back { background: linear-gradient(135deg, #2e1065, #500724); color: #fce7f3; border: 1px solid #f472b6; transform: rotateY(180deg); }
+
+/* .fl-005 Double 540° Spin */
+.fl-005 { perspective: 1200px; }
+.fl-005 .fl-card { transition: transform 1.15s cubic-bezier(0.19, 1, 0.22, 1); }
+.mode-hover .fl-005:hover .fl-card, .fl-005.is-flipped .fl-card { transform: rotateY(540deg); }
+.fl-005 .fl-front { background: conic-gradient(from 210deg at 80% 20%, #312e81, #4338ca, #7c3aed, #312e81); color: #eef2ff; border: 1px solid rgba(196, 181, 253, 0.35); }
+.fl-005 .fl-back { background: linear-gradient(145deg, #090d16, #1e1b4b); color: #c7d2fe; border: 1px solid #a78bfa; transform: rotateY(180deg); }
+
+/* .fl-006 Left Door Hinge */
+.fl-006 { perspective: 1150px; }
+.fl-006 .fl-card { transform-origin: left center; transition: transform 0.88s cubic-bezier(0.22, 1, 0.36, 1); }
+.mode-hover .fl-006:hover .fl-card, .fl-006.is-flipped .fl-card { transform: translateX(100%) rotateY(-180deg); }
+.fl-006 .fl-front { background: linear-gradient(90deg, #064e3b, #059669); color: #ecfdf5; border-left: 5px solid #34d399; }
+.fl-006 .fl-back { background: linear-gradient(90deg, #022c22, #065f46); color: #d1fae5; border-right: 5px solid #34d399; transform: rotateY(180deg); }
+
+/* .fl-007 Top Trapdoor Hinge */
+.fl-007 { perspective: 1100px; }
+.fl-007 .fl-card { transform-origin: center top; transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1); }
+.mode-hover .fl-007:hover .fl-card, .fl-007.is-flipped .fl-card { transform: translateY(100%) rotateX(-180deg); }
+.fl-007 .fl-front { background: linear-gradient(180deg, #334155, #0f172a); color: #f8fafc; border-top: 5px solid #38bdf8; }
+.fl-007 .fl-back { background: linear-gradient(180deg, #0c4a6e, #082f49); color: #e0f2fe; border-bottom: 5px solid #38bdf8; transform: rotateX(180deg); }
+
+/* .fl-008 Bottom Drawbridge */
+.fl-008 { perspective: 1100px; }
+.fl-008 .fl-card { transform-origin: center bottom; transition: transform 0.88s cubic-bezier(0.16, 1, 0.3, 1); }
+.mode-hover .fl-008:hover .fl-card, .fl-008.is-flipped .fl-card { transform: translateY(-100%) rotateX(180deg); }
+.fl-008 .fl-front { background: linear-gradient(0deg, #451a03, #b45309); color: #fef3c7; border-bottom: 5px solid #fbbf24; }
+.fl-008 .fl-back { background: linear-gradient(0deg, #1c1917, #44403c); color: #fde68a; border-top: 5px solid #fbbf24; transform: rotateX(180deg); }
+
+/* .fl-009 Depth Z-Lift Flip */
+.fl-009 { perspective: 900px; }
+.fl-009 .fl-card { transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1); }
+.mode-hover .fl-009:hover .fl-card, .fl-009.is-flipped .fl-card { transform: translateZ(46px) rotateY(180deg); }
+.fl-009 .fl-front { background: linear-gradient(135deg, #0f172a, #1d4ed8 70%, #06b6d4); color: #f8fafc; box-shadow: 0 22px 40px -14px rgba(14, 165, 233, 0.45); }
+.fl-009 .fl-back { background: linear-gradient(135deg, #020617, #0f172a); color: #bae6fd; border: 1px solid #22d3ee; transform: rotateY(180deg); box-shadow: 0 28px 50px -12px rgba(6, 182, 212, 0.5); }
+
+/* .fl-010 Corner Pivot Flip */
+.fl-010 { perspective: 1050px; }
+.fl-010 .fl-card { transform-origin: 42% 42%; transition: transform 0.9s cubic-bezier(0.34, 1.35, 0.64, 1); }
+.mode-hover .fl-010:hover .fl-card, .fl-010.is-flipped .fl-card { transform: rotate3d(1, -1, 0, 180deg); }
+.fl-010 .fl-front { background: linear-gradient(45deg, #881337, #e11d48, #fb7185); color: #fff1f2; border: 1px solid rgba(254, 205, 211, 0.35); }
+.fl-010 .fl-back { background: linear-gradient(45deg, #1f1224, #4c0519); color: #ffe4e6; border: 1px solid #fb7185; transform: rotate3d(1, -1, 0, 180deg); }
+
+/* ==========================================================================
+   CATEGORY 2: GLASS & AURORA (.fl-011 .. .fl-020)
+   ========================================================================== */
+
+/* .fl-011 Frosted Glass Card */
+.fl-011 { perspective: 1000px; }
+.fl-011 .fl-card { transition: transform 0.78s cubic-bezier(0.22, 1, 0.36, 1); }
+.mode-hover .fl-011:hover .fl-card, .fl-011.is-flipped .fl-card { transform: rotateY(180deg); }
+.fl-011 .fl-front { background: linear-gradient(135deg, rgba(255, 255, 255, 0.2), rgba(148, 163, 184, 0.08)); backdrop-filter: blur(18px); color: #f8fafc; border: 1px solid rgba(255, 255, 255, 0.32); box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.4), 0 16px 32px -12px rgba(15, 23, 42, 0.6); }
+.fl-011 .fl-back { background: linear-gradient(135deg, rgba(99, 102, 241, 0.32), rgba(15, 23, 42, 0.85)); backdrop-filter: blur(20px); color: #eef2ff; border: 1px solid rgba(165, 180, 252, 0.45); transform: rotateY(180deg); }
+[data-theme="light"] .fl-011 .fl-front { background: linear-gradient(135deg, rgba(71, 85, 105, 0.78), rgba(30, 41, 59, 0.88)); }
+
+/* .fl-012 Aurora Mesh Flip */
+.fl-012 { perspective: 1100px; }
+.fl-012 .fl-card { transition: transform 0.85s cubic-bezier(0.16, 1, 0.3, 1); }
+.mode-hover .fl-012:hover .fl-card, .fl-012.is-flipped .fl-card { transform: rotateY(-180deg) translateZ(16px); }
+.fl-012 .fl-front { background: radial-gradient(circle at 15% 20%, #2dd4bf, transparent 52%), radial-gradient(circle at 85% 20%, #818cf8, transparent 52%), radial-gradient(circle at 50% 90%, #f472b6, transparent 55%), #0f172a; color: #ffffff; border: 1px solid rgba(255, 255, 255, 0.25); }
+.fl-012 .fl-back { background: radial-gradient(circle at 80% 80%, #22d3ee, transparent 55%), radial-gradient(circle at 20% 25%, #a855f7, transparent 55%), #090d1a; color: #f8fafc; border: 1px solid rgba(192, 132, 252, 0.45); transform: rotateY(180deg); }
+
+/* .fl-013 Prism Iridescent */
+.fl-013 { perspective: 1000px; }
+.fl-013 .fl-card { transition: transform 0.82s cubic-bezier(0.34, 1.25, 0.64, 1); }
+.mode-hover .fl-013:hover .fl-card, .fl-013.is-flipped .fl-card { transform: rotateX(180deg); }
+.fl-013 .fl-front { background: linear-gradient(125deg, #38bdf8, #818cf8 32%, #e879f9 65%, #fbbf24); color: #0f172a; border: 1px solid rgba(255, 255, 255, 0.55); }
+.fl-013 .fl-front .f-kv, .fl-013 .fl-front .f-badge { background: rgba(255, 255, 255, 0.34); border-color: rgba(15, 23, 42, 0.14); }
+.fl-013 .fl-back { background: linear-gradient(125deg, #0f172a, #1e1b4b 55%, #3b0764); color: #f5d0fe; border: 1px solid #e879f9; transform: rotateX(180deg); }
+
+/* .fl-014 Smoked Obsidian */
+.fl-014 { perspective: 950px; }
+.fl-014 .fl-card { transition: transform 0.78s cubic-bezier(0.22, 1, 0.36, 1); }
+.mode-hover .fl-014:hover .fl-card, .fl-014.is-flipped .fl-card { transform: rotateY(180deg); }
+.fl-014 .fl-front { background: linear-gradient(155deg, #18181b, #09090b 65%, #27272a); color: #fafafa; border: 1px solid rgba(255, 255, 255, 0.14); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 18px 34px -10px #000; }
+.fl-014 .fl-back { background: linear-gradient(155deg, #09090b, #18181b); color: #d4d4d8; border: 1px solid rgba(161, 161, 170, 0.38); transform: rotateY(180deg); }
+
+/* .fl-015 Crystal Ice */
+.fl-015 { perspective: 1050px; }
+.fl-015 .fl-card { transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1); }
+.mode-hover .fl-015:hover .fl-card, .fl-015.is-flipped .fl-card { transform: rotate3d(1, 1, 0, 180deg); }
+.fl-015 .fl-front { background: linear-gradient(135deg, #e0f2fe, #bae6fd 45%, #7dd3fc); color: #0c4a6e; border: 1px solid rgba(255, 255, 255, 0.85); box-shadow: inset 0 0 24px rgba(255, 255, 255, 0.7), 0 14px 30px -12px rgba(14, 165, 233, 0.45); }
+.fl-015 .fl-front .f-kv, .fl-015 .fl-front .f-badge { background: rgba(255, 255, 255, 0.5); border-color: rgba(12, 74, 110, 0.15); }
+.fl-015 .fl-back { background: linear-gradient(135deg, #082f49, #0369a1); color: #e0f2fe; border: 1px solid #7dd3fc; transform: rotate3d(1, 1, 0, 180deg); }
+
+/* .fl-016 Liquid Neon Edge */
+.fl-016 { perspective: 1000px; }
+.fl-016 .fl-card { transition: transform 0.74s cubic-bezier(0.34, 1.4, 0.64, 1); }
+.mode-hover .fl-016:hover .fl-card, .fl-016.is-flipped .fl-card { transform: rotateY(180deg); }
+.fl-016 .fl-front { background: #070b14; color: #e0f2fe; border: 2px solid #22d3ee; box-shadow: 0 0 20px rgba(34, 211, 238, 0.35), inset 0 0 18px rgba(34, 211, 238, 0.16); }
+.fl-016 .fl-back { background: #0d0718; color: #f5d0fe; border: 2px solid #e879f9; box-shadow: 0 0 22px rgba(232, 121, 249, 0.4), inset 0 0 18px rgba(232, 121, 249, 0.16); transform: rotateY(180deg); }
+
+/* .fl-017 Holographic Foil */
+.fl-017 { perspective: 1000px; }
+.fl-017 .fl-card { transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1); }
+.mode-hover .fl-017:hover .fl-card, .fl-017.is-flipped .fl-card { transform: rotateY(180deg) translateZ(20px); }
+.fl-017 .fl-front { background: repeating-linear-gradient(115deg, rgba(255, 255, 255, 0.14) 0 10px, transparent 10px 24px), linear-gradient(135deg, #2e1065, #0891b2 48%, #db2777); color: #ffffff; border: 1px solid rgba(255, 255, 255, 0.38); }
+.fl-017 .fl-back { background: repeating-linear-gradient(-115deg, rgba(255, 255, 255, 0.08) 0 8px, transparent 8px 22px), linear-gradient(135deg, #111827, #312e81 55%, #0f766e); color: #f8fafc; border: 1px solid #67e8f9; transform: rotateY(180deg); }
+
+/* .fl-018 Translucent ID Badge */
+.fl-018 { perspective: 950px; }
+.fl-018 .fl-card { transform-origin: center top; transition: transform 0.84s cubic-bezier(0.22, 1, 0.36, 1); }
+.mode-hover .fl-018:hover .fl-card, .fl-018.is-flipped .fl-card { transform: rotateY(180deg); }
+.fl-018 .fl-front { background: linear-gradient(145deg, rgba(30, 41, 59, 0.85), rgba(15, 23, 42, 0.92)); color: #f1f5f9; border: 1px solid rgba(148, 163, 184, 0.35); border-top: 4px solid #38bdf8; }
+.fl-018 .fl-back { background: linear-gradient(145deg, #0f172a, #1e293b); color: #cbd5e1; border: 1px solid #38bdf8; transform: rotateY(180deg); }
+
+/* .fl-019 Frosted Weather Flip */
+.fl-019 { perspective: 1000px; }
+.fl-019 .fl-card { transition: transform 0.76s cubic-bezier(0.22, 1, 0.36, 1); }
+.mode-hover .fl-019:hover .fl-card, .fl-019.is-flipped .fl-card { transform: rotateX(-180deg); }
+.fl-019 .fl-front { background: linear-gradient(160deg, #0284c7, #38bdf8 60%, #7dd3fc); color: #ffffff; border: 1px solid rgba(255, 255, 255, 0.4); }
+.fl-019 .fl-back { background: linear-gradient(160deg, #0f172a, #1e3a8a); color: #e0f2fe; border: 1px solid rgba(125, 211, 252, 0.4); transform: rotateX(180deg); }
+
+/* .fl-020 Bioluminescent Glow */
+.fl-020 { perspective: 1100px; }
+.fl-020 .fl-card { transition: transform 0.88s cubic-bezier(0.22, 1, 0.36, 1); }
+.mode-hover .fl-020:hover .fl-card, .fl-020.is-flipped .fl-card { transform: rotateY(180deg) scale(1.02); }
+.fl-020 .fl-front { background: radial-gradient(circle at 80% 15%, rgba(16, 185, 129, 0.45), transparent 55%), radial-gradient(circle at 20% 85%, rgba(6, 182, 212, 0.38), transparent 55%), #021210; color: #ccfbf1; border: 1px solid rgba(45, 212, 191, 0.45); box-shadow: 0 0 26px -6px rgba(16, 185, 129, 0.45); }
+.fl-020 .fl-back { background: radial-gradient(circle at 20% 20%, rgba(52, 211, 153, 0.35), transparent 55%), #031918; color: #a7f3d0; border: 1px solid #34d399; transform: rotateY(180deg); }
+
+/* ==========================================================================
+   CATEGORY 3: FINTECH & PASSES (.fl-021 .. .fl-030)
+   ========================================================================== */
+
+/* .fl-021 Titanium Metal Card */
+.fl-021 { perspective: 1050px; }
+.fl-021 .fl-card { transition: transform 0.82s cubic-bezier(0.22, 1, 0.36, 1); }
+.mode-hover .fl-021:hover .fl-card, .fl-021.is-flipped .fl-card { transform: rotateY(180deg); }
+.fl-021 .fl-front { background: linear-gradient(125deg, #3f3f46, #71717a 32%, #27272a 64%, #52525b); color: #f4f4f5; border: 1px solid rgba(244, 244, 245, 0.32); }
+.fl-021 .fl-back { background: linear-gradient(125deg, #18181b, #27272a 50%, #18181b); color: #e4e4e7; border: 1px solid rgba(161, 161, 170, 0.4); transform: rotateY(180deg); }
+
+/* .fl-022 Crypto Vault Card */
+.fl-022 { perspective: 1000px; }
+.fl-022 .fl-card { transition: transform 0.78s cubic-bezier(0.25, 1, 0.5, 1); }
+.mode-hover .fl-022:hover .fl-card, .fl-022.is-flipped .fl-card { transform: rotateY(-180deg); }
+.fl-022 .fl-front { background: linear-gradient(135deg, #111827, #1e1b4b 55%, #312e81); color: #f8fafc; border: 1px solid rgba(251, 191, 36, 0.45); }
+.fl-022 .fl-back { background: linear-gradient(135deg, #090d16, #172554); color: #fde68a; border: 1px solid #f59e0b; transform: rotateY(180deg); }
+
+/* .fl-023 Virtual Debit CVV Reveal */
+.fl-023 { perspective: 950px; }
+.fl-023 .fl-card { transition: transform 0.68s cubic-bezier(0.22, 1, 0.36, 1); }
+.mode-hover .fl-023:hover .fl-card, .fl-023.is-flipped .fl-card { transform: rotateY(180deg); }
+.fl-023 .fl-front { background: linear-gradient(135deg, #0f172a, #047857 75%, #10b981); color: #ecfdf5; border: 1px solid rgba(110, 231, 183, 0.35); }
+.fl-023 .fl-back { background: linear-gradient(135deg, #064e3b, #022c22); color: #d1fae5; border: 1px solid #34d399; transform: rotateY(180deg); }
+
+/* .fl-024 Boarding Pass Flip */
+.fl-024 { perspective: 1100px; }
+.fl-024 .fl-card { transform-origin: left center; transition: transform 0.84s cubic-bezier(0.22, 1, 0.36, 1); }
+.mode-hover .fl-024:hover .fl-card, .fl-024.is-flipped .fl-card { transform: translateX(100%) rotateY(-180deg); }
+.fl-024 .fl-front { background: linear-gradient(180deg, #1d4ed8 0 38px, #f8fafc 38px 100%); color: #0f172a; border: 1px solid rgba(148, 163, 184, 0.35); }
+.fl-024 .fl-front .f-top { color: #ffffff; }
+.fl-024 .fl-front .f-kv { background: #e2e8f0; color: #0f172a; border-color: #cbd5e1; }
+.fl-024 .fl-back { background: #0f172a; color: #f8fafc; border: 1px solid #3b82f6; transform: rotateY(180deg); }
+
+/* .fl-025 VIP Loyalty Card */
+.fl-025 { perspective: 1000px; }
+.fl-025 .fl-card { transition: transform 0.85s cubic-bezier(0.34, 1.3, 0.64, 1); }
+.mode-hover .fl-025:hover .fl-card, .fl-025.is-flipped .fl-card { transform: rotateY(180deg); }
+.fl-025 .fl-front { background: linear-gradient(135deg, #1c1917, #292524 55%, #44403c); color: #fef3c7; border: 1.5px solid #d97706; box-shadow: 0 12px 28px -10px rgba(217, 119, 6, 0.4); }
+.fl-025 .fl-back { background: linear-gradient(135deg, #451a03, #78350f); color: #fef3c7; border: 1.5px solid #fbbf24; transform: rotateY(180deg); }
+
+/* .fl-026 Receipt Summary */
+.fl-026 { perspective: 950px; }
+.fl-026 .fl-card { transition: transform 0.74s cubic-bezier(0.22, 1, 0.36, 1); }
+.mode-hover .fl-026:hover .fl-card, .fl-026.is-flipped .fl-card { transform: rotateX(180deg); }
+.fl-026 .fl-front { background: #f8fafc; color: #0f172a; border: 1px dashed #94a3b8; border-radius: 10px; }
+.fl-026 .fl-front .f-badge, .fl-026 .fl-front .f-kv { background: #e2e8f0; border-color: #cbd5e1; }
+.fl-026 .fl-front .f-list-item { border-bottom-color: #cbd5e1; }
+.fl-026 .fl-front .f-foot { border-top-color: #cbd5e1; }
+.fl-026 .fl-back { background: #1e293b; color: #f8fafc; border: 1px dashed #64748b; border-radius: 10px; transform: rotateX(180deg); }
+
+/* .fl-027 Stock Ticker Flip */
+.fl-027 { perspective: 1000px; }
+.fl-027 .fl-card { transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1); }
+.mode-hover .fl-027:hover .fl-card, .fl-027.is-flipped .fl-card { transform: rotateX(-180deg); }
+.fl-027 .fl-front { background: linear-gradient(145deg, #052e16, #064e3b); color: #dcfce7; border: 1px solid #22c55e; }
+.fl-027 .fl-back { background: linear-gradient(145deg, #0f172a, #1e293b); color: #86efac; border: 1px solid #4ade80; transform: rotateX(180deg); }
+
+/* .fl-028 SaaS Tier Flip */
+.fl-028 { perspective: 1050px; }
+.fl-028 .fl-card { transition: transform 0.78s cubic-bezier(0.22, 1, 0.36, 1); }
+.mode-hover .fl-028:hover .fl-card, .fl-028.is-flipped .fl-card { transform: rotateY(180deg); }
+.fl-028 .fl-front { background: linear-gradient(145deg, #312e81, #4f46e5 65%, #6366f1); color: #ffffff; border: 1px solid rgba(199, 210, 254, 0.45); }
+.fl-028 .fl-back { background: linear-gradient(145deg, #1e1b4b, #312e81); color: #e0e7ff; border: 1px solid #818cf8; transform: rotateY(180deg); }
+
+/* .fl-029 Invoice Card */
+.fl-029 { perspective: 1000px; }
+.fl-029 .fl-card { transition: transform 0.76s cubic-bezier(0.22, 1, 0.36, 1); }
+.mode-hover .fl-029:hover .fl-card, .fl-029.is-flipped .fl-card { transform: rotateY(-180deg); }
+.fl-029 .fl-front { background: linear-gradient(160deg, #1e293b, #0f172a); color: #f8fafc; border-left: 4px solid #38bdf8; border-top: 1px solid rgba(148, 163, 184, 0.25); }
+.fl-029 .fl-back { background: linear-gradient(160deg, #064e3b, #022c22); color: #ecfdf5; border-left: 4px solid #34d399; transform: rotateY(180deg); }
+
+/* .fl-030 Gift Card Unwrap */
+.fl-030 { perspective: 1050px; }
+.fl-030 .fl-card { transition: transform 0.88s cubic-bezier(0.34, 1.45, 0.64, 1); }
+.mode-hover .fl-030:hover .fl-card, .fl-030.is-flipped .fl-card { transform: rotate3d(1, 1, 0, 180deg); }
+.fl-030 .fl-front { background: linear-gradient(135deg, #be123c, #ec4899 55%, #f59e0b); color: #fff1f2; border: 2px solid rgba(255, 255, 255, 0.45); }
+.fl-030 .fl-back { background: linear-gradient(135deg, #4c0519, #831843); color: #ffe4e6; border: 2px dashed #fda4af; transform: rotate3d(1, 1, 0, 180deg); }
+
+/* ==========================================================================
+   CATEGORY 4: DEVELOPER & TECH (.fl-031 .. .fl-040)
+   ========================================================================== */
+
+/* .fl-031 GitHub Profile Badge */
+.fl-031 { perspective: 1000px; }
+.fl-031 .fl-card { transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1); }
+.mode-hover .fl-031:hover .fl-card, .fl-031.is-flipped .fl-card { transform: rotateY(180deg); }
+.fl-031 .fl-front { background: #0d1117; color: #e6edf3; border: 1px solid #30363d; }
+.fl-031 .fl-back { background: #161b22; color: #e6edf3; border: 1px solid #238636; transform: rotateY(180deg); }
+
+/* .fl-032 Terminal Bio Flip */
+.fl-032 { perspective: 950px; }
+.fl-032 .fl-card { transition: transform 0.68s cubic-bezier(0.22, 1, 0.36, 1); }
+.mode-hover .fl-032:hover .fl-card, .fl-032.is-flipped .fl-card { transform: rotateX(180deg); }
+.fl-032 .fl-front { background: #050a08; color: #4ade80; border: 1px solid #166534; font-family: var(--font-mono); }
+.fl-032 .fl-back { background: #030712; color: #38bdf8; border: 1px solid #0284c7; font-family: var(--font-mono); transform: rotateX(180deg); }
+
+/* .fl-033 Tech Stack Matrix */
+.fl-033 { perspective: 1100px; }
+.fl-033 .fl-card { transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1); }
+.mode-hover .fl-033:hover .fl-card, .fl-033.is-flipped .fl-card { transform: rotateY(-180deg); }
+.fl-033 .fl-front { background: linear-gradient(145deg, #0f172a, #1e1b4b); color: #e0e7ff; border: 1px solid #4338ca; }
+.fl-033 .fl-back { background: linear-gradient(145deg, #111827, #0f172a); color: #bae6fd; border: 1px solid #0ea5e9; transform: rotateY(180deg); }
+
+/* .fl-034 API Key Reveal */
+.fl-034 { perspective: 900px; }
+.fl-034 .fl-card { transition: transform 0.66s cubic-bezier(0.34, 1.25, 0.64, 1); }
+.mode-hover .fl-034:hover .fl-card, .fl-034.is-flipped .fl-card { transform: rotateX(-180deg); }
+.fl-034 .fl-front { background: linear-gradient(135deg, #18181b, #27272a); color: #f4f4f5; border: 1px solid #f59e0b; }
+.fl-034 .fl-back { background: #09090b; color: #fcd34d; border: 1px solid #fbbf24; transform: rotateX(180deg); }
+
+/* .fl-035 Code -> Output Flip */
+.fl-035 { perspective: 1000px; }
+.fl-035 .fl-card { transition: transform 0.74s cubic-bezier(0.22, 1, 0.36, 1); }
+.mode-hover .fl-035:hover .fl-card, .fl-035.is-flipped .fl-card { transform: rotateY(180deg); }
+.fl-035 .fl-front { background: #1e1e2e; color: #cdd6f4; border: 1px solid #45475a; }
+.fl-035 .fl-back { background: #11111b; color: #a6e3a1; border: 1px solid #a6e3a1; transform: rotateY(180deg); }
+
+/* .fl-036 System Architecture Card */
+.fl-036 { perspective: 1150px; }
+.fl-036 .fl-card { transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1); }
+.mode-hover .fl-036:hover .fl-card, .fl-036.is-flipped .fl-card { transform: translateZ(26px) rotateY(180deg); }
+.fl-036 .fl-front { background: radial-gradient(rgba(56, 189, 248, 0.16) 1px, transparent 1px) 0 0 / 14px 14px, #0b1220; color: #e0f2fe; border: 1px solid #0284c7; }
+.fl-036 .fl-back { background: #071321; color: #7dd3fc; border: 1px solid #38bdf8; transform: rotateY(180deg); }
+
+/* .fl-037 Mini Resume Card */
+.fl-037 { perspective: 1000px; }
+.fl-037 .fl-card { transform-origin: left center; transition: transform 0.86s cubic-bezier(0.22, 1, 0.36, 1); }
+.mode-hover .fl-037:hover .fl-card, .fl-037.is-flipped .fl-card { transform: translateX(100%) rotateY(-180deg); }
+.fl-037 .fl-front { background: linear-gradient(155deg, #1e293b, #334155); color: #f8fafc; border-left: 4px solid #818cf8; }
+.fl-037 .fl-back { background: #0f172a; color: #e2e8f0; border-right: 4px solid #818cf8; transform: rotateY(180deg); }
+
+/* .fl-038 Hackathon Trophy */
+.fl-038 { perspective: 1000px; }
+.fl-038 .fl-card { transition: transform 0.9s cubic-bezier(0.34, 1.4, 0.64, 1); }
+.mode-hover .fl-038:hover .fl-card, .fl-038.is-flipped .fl-card { transform: rotateY(540deg); }
+.fl-038 .fl-front { background: linear-gradient(135deg, #422006, #a16207 52%, #eab308); color: #fefce8; border: 1px solid #fde047; }
+.fl-038 .fl-back { background: linear-gradient(135deg, #1c1917, #422006); color: #fef08a; border: 1px solid #facc15; transform: rotateY(180deg); }
+
+/* .fl-039 OSS Maintainer Card */
+.fl-039 { perspective: 1000px; }
+.fl-039 .fl-card { transition: transform 0.74s cubic-bezier(0.22, 1, 0.36, 1); }
+.mode-hover .fl-039:hover .fl-card, .fl-039.is-flipped .fl-card { transform: rotateY(180deg); }
+.fl-039 .fl-front { background: linear-gradient(145deg, #064e3b, #0f766e); color: #ecfdf5; border: 1px solid #2dd4bf; }
+.fl-039 .fl-back { background: linear-gradient(145deg, #042f2e, #115e59); color: #ccfbf1; border: 1px solid #5eead4; transform: rotateY(180deg); }
+
+/* .fl-040 Contact QR Flip */
+.fl-040 { perspective: 950px; }
+.fl-040 .fl-card { transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1); }
+.mode-hover .fl-040:hover .fl-card, .fl-040.is-flipped .fl-card { transform: rotate3d(1, -1, 0, 180deg); }
+.fl-040 .fl-front { background: linear-gradient(135deg, #0f172a, #1e293b); color: #f8fafc; border: 1px solid rgba(255, 255, 255, 0.2); }
+.fl-040 .fl-back { background: #ffffff; color: #0f172a; border: 1px solid #cbd5e1; transform: rotate3d(1, -1, 0, 180deg); }
+.fl-040 .fl-back .f-badge { background: #e2e8f0; border-color: #cbd5e1; color: #0f172a; }
+
+/* ==========================================================================
+   CATEGORY 5: PRODUCT & COMMERCE (.fl-041 .. .fl-050)
+   ========================================================================== */
+
+/* .fl-041 Sneaker Specs Flip */
+.fl-041 { perspective: 1050px; }
+.fl-041 .fl-card { transition: transform 0.78s cubic-bezier(0.34, 1.35, 0.64, 1); }
+.mode-hover .fl-041:hover .fl-card, .fl-041.is-flipped .fl-card { transform: rotateY(180deg) translateZ(18px); }
+.fl-041 .fl-front { background: linear-gradient(135deg, #dc2626, #f97316); color: #ffffff; border: 1px solid rgba(254, 215, 170, 0.4); }
+.fl-041 .fl-back { background: linear-gradient(135deg, #18181b, #27272a); color: #fed7aa; border: 1px solid #fb923c; transform: rotateY(180deg); }
+
+/* .fl-042 Pricing Monthly/Annual */
+.fl-042 { perspective: 1000px; }
+.fl-042 .fl-card { transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1); }
+.mode-hover .fl-042:hover .fl-card, .fl-042.is-flipped .fl-card { transform: rotateX(180deg); }
+.fl-042 .fl-front { background: linear-gradient(160deg, #1e293b, #0f172a); color: #f8fafc; border: 1px solid #475569; }
+.fl-042 .fl-back { background: linear-gradient(160deg, #312e81, #4f46e5); color: #ffffff; border: 1px solid #a5b4fc; transform: rotateX(180deg); }
+
+/* .fl-043 Gadget Tech-Specs */
+.fl-043 { perspective: 1000px; }
+.fl-043 .fl-card { transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1); }
+.mode-hover .fl-043:hover .fl-card, .fl-043.is-flipped .fl-card { transform: rotateY(-180deg); }
+.fl-043 .fl-front { background: linear-gradient(145deg, #111827, #374151); color: #f9fafb; border: 1px solid #6b7280; }
+.fl-043 .fl-back { background: #030712; color: #38bdf8; border: 1px solid #0284c7; transform: rotateY(180deg); }
+
+/* .fl-044 Book Cover / Blurb */
+.fl-044 { perspective: 1150px; }
+.fl-044 .fl-card { transform-origin: left center; transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1); }
+.mode-hover .fl-044:hover .fl-card, .fl-044.is-flipped .fl-card { transform: translateX(100%) rotateY(-180deg); }
+.fl-044 .fl-front { background: linear-gradient(155deg, #7f1d1d, #991b1b 55%, #450a0a); color: #fef2f2; border-left: 8px solid #fbbf24; }
+.fl-044 .fl-back { background: #faf5ef; color: #292524; border-right: 8px solid #b45309; transform: rotateY(180deg); }
+.fl-044 .fl-back .f-badge { background: #fde68a; border-color: #d97706; color: #78350f; }
+.fl-044 .fl-back .f-foot { border-top-color: #d6d3d1; }
+
+/* .fl-045 Vinyl Sleeve / Tracklist */
+.fl-045 { perspective: 1000px; }
+.fl-045 .fl-card { transition: transform 0.82s cubic-bezier(0.22, 1, 0.36, 1); }
+.mode-hover .fl-045:hover .fl-card, .fl-045.is-flipped .fl-card { transform: rotateY(180deg); }
+.fl-045 .fl-front { background: radial-gradient(circle at 78% 50%, #111827 0 28px, #ec4899 28px 34px, #111827 34px 54px, transparent 55px), linear-gradient(135deg, #312e81, #be185d); color: #fdf2f8; border: 1px solid rgba(255, 255, 255, 0.22); }
+.fl-045 .fl-back { background: #18181b; color: #f4f4f5; border: 1px solid #ec4899; transform: rotateY(180deg); }
+
+/* .fl-046 Coffee Roast Notes */
+.fl-046 { perspective: 1000px; }
+.fl-046 .fl-card { transition: transform 0.78s cubic-bezier(0.22, 1, 0.36, 1); }
+.mode-hover .fl-046:hover .fl-card, .fl-046.is-flipped .fl-card { transform: rotateX(-180deg); }
+.fl-046 .fl-front { background: linear-gradient(145deg, #451a03, #78350f 65%, #92400e); color: #fef3c7; border: 1px solid #d97706; }
+.fl-046 .fl-back { background: linear-gradient(145deg, #292524, #44403c); color: #fde68a; border: 1px solid #b45309; transform: rotateX(180deg); }
+
+/* .fl-047 Real Estate Floorplan */
+.fl-047 { perspective: 1100px; }
+.fl-047 .fl-card { transition: transform 0.82s cubic-bezier(0.22, 1, 0.36, 1); }
+.mode-hover .fl-047:hover .fl-card, .fl-047.is-flipped .fl-card { transform: rotateY(180deg); }
+.fl-047 .fl-front { background: linear-gradient(155deg, #065f46, #047857 55%, #0f172a); color: #ecfdf5; border: 1px solid #34d399; }
+.fl-047 .fl-back { background: #0c2340; color: #e0f2fe; border: 1px solid #60a5fa; transform: rotateY(180deg); }
+
+/* .fl-048 Watch Calibre Reveal */
+.fl-048 { perspective: 1000px; }
+.fl-048 .fl-card { transition: transform 0.92s cubic-bezier(0.19, 1, 0.22, 1); }
+.mode-hover .fl-048:hover .fl-card, .fl-048.is-flipped .fl-card { transform: rotateY(180deg); }
+.fl-048 .fl-front { background: linear-gradient(140deg, #0f172a, #1e293b 50%, #334155); color: #f8fafc; border: 1.5px solid #cbd5e1; }
+.fl-048 .fl-back { background: radial-gradient(circle at 50% 50%, #451a03, #18181b 72%); color: #fde68a; border: 1.5px solid #d97706; transform: rotateY(180deg); }
+
+/* .fl-049 Fragrance Notes */
+.fl-049 { perspective: 1050px; }
+.fl-049 .fl-card { transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1); }
+.mode-hover .fl-049:hover .fl-card, .fl-049.is-flipped .fl-card { transform: rotate3d(1, 1, 0, 180deg); }
+.fl-049 .fl-front { background: linear-gradient(160deg, #fdf2f8, #fce7f3 50%, #fbcfe8); color: #500724; border: 1px solid #f472b6; }
+.fl-049 .fl-front .f-badge, .fl-049 .fl-front .f-kv { background: rgba(255, 255, 255, 0.65); border-color: rgba(157, 23, 77, 0.18); }
+.fl-049 .fl-back { background: linear-gradient(160deg, #500724, #831843); color: #fdf2f8; border: 1px solid #f9a8d4; transform: rotate3d(1, 1, 0, 180deg); }
+
+/* .fl-050 Course Syllabus */
+.fl-050 { perspective: 1000px; }
+.fl-050 .fl-card { transition: transform 0.74s cubic-bezier(0.22, 1, 0.36, 1); }
+.mode-hover .fl-050:hover .fl-card, .fl-050.is-flipped .fl-card { transform: rotateY(180deg); }
+.fl-050 .fl-front { background: linear-gradient(135deg, #1d4ed8, #2563eb 55%, #06b6d4); color: #ffffff; border: 1px solid rgba(186, 230, 253, 0.45); }
+.fl-050 .fl-back { background: #0f172a; color: #e2e8f0; border: 1px solid #38bdf8; transform: rotateY(180deg); }
+
+/* ==========================================================================
+   CATEGORY 6: GAMING & COLLECTIBLES (.fl-051 .. .fl-060)
+   ========================================================================== */
+
+/* .fl-051 RPG Hero Stats */
+.fl-051 { perspective: 1050px; }
+.fl-051 .fl-card { transition: transform 0.8s cubic-bezier(0.34, 1.3, 0.64, 1); }
+.mode-hover .fl-051:hover .fl-card, .fl-051.is-flipped .fl-card { transform: rotateY(180deg); }
+.fl-051 .fl-front { background: linear-gradient(150deg, #4c1d95, #6d28d9 50%, #1e1b4b); color: #f5f3ff; border: 2px solid #c4b5fd; }
+.fl-051 .fl-back { background: linear-gradient(150deg, #1e1b4b, #0f172a); color: #ddd6fe; border: 2px solid #a78bfa; transform: rotateY(180deg); }
+
+/* .fl-052 Foil Trading Card */
+.fl-052 { perspective: 1000px; }
+.fl-052 .fl-card { transition: transform 0.88s cubic-bezier(0.22, 1, 0.36, 1); }
+.mode-hover .fl-052:hover .fl-card, .fl-052.is-flipped .fl-card { transform: rotateY(180deg) translateZ(24px); }
+.fl-052 .fl-front { background: linear-gradient(130deg, #f59e0b, #ef4444 35%, #8b5cf6 70%, #06b6d4); color: #ffffff; border: 2px solid #fde047; box-shadow: 0 0 24px -6px rgba(250, 204, 21, 0.55); }
+.fl-052 .fl-back { background: radial-gradient(circle at 50% 50%, #312e81, #090d16 70%); color: #fde68a; border: 2px solid #f59e0b; transform: rotateY(180deg); }
+
+/* .fl-053 Tarot Arcana Flip */
+.fl-053 { perspective: 1150px; }
+.fl-053 .fl-card { transition: transform 0.96s cubic-bezier(0.22, 1, 0.36, 1); }
+.mode-hover .fl-053:hover .fl-card, .fl-053.is-flipped .fl-card { transform: rotateY(-180deg); }
+.fl-053 .fl-front { background: linear-gradient(180deg, #17153b, #2e236c); color: #fef3c7; border: 2px double #fbbf24; }
+.fl-053 .fl-back { background: linear-gradient(180deg, #0f0c29, #302b63); color: #fde68a; border: 2px double #fcd34d; transform: rotateY(180deg); }
+
+/* .fl-054 Chess Puzzle / Move */
+.fl-054 { perspective: 1000px; }
+.fl-054 .fl-card { transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1); }
+.mode-hover .fl-054:hover .fl-card, .fl-054.is-flipped .fl-card { transform: rotateX(180deg); }
+.fl-054 .fl-front { background: linear-gradient(145deg, #292524, #1c1917); color: #fafaf9; border: 1px solid #a8a29e; }
+.fl-054 .fl-back { background: linear-gradient(145deg, #14532d, #052e16); color: #dcfce7; border: 1px solid #4ade80; transform: rotateX(180deg); }
+
+/* .fl-055 Trivia Q&A Card */
+.fl-055 { perspective: 1000px; }
+.fl-055 .fl-card { transition: transform 0.72s cubic-bezier(0.34, 1.35, 0.64, 1); }
+.mode-hover .fl-055:hover .fl-card, .fl-055.is-flipped .fl-card { transform: rotateY(180deg); }
+.fl-055 .fl-front { background: linear-gradient(135deg, #7c3aed, #ec4899); color: #ffffff; border: 1px solid rgba(255, 255, 255, 0.3); }
+.fl-055 .fl-back { background: linear-gradient(135deg, #059669, #0d9488); color: #ecfdf5; border: 1px solid #6ee7b7; transform: rotateY(180deg); }
+
+/* .fl-056 Memory Tile */
+.fl-056 { perspective: 880px; }
+.fl-056 .fl-card { transition: transform 0.6s cubic-bezier(0.34, 1.5, 0.64, 1); }
+.mode-hover .fl-056:hover .fl-card, .fl-056.is-flipped .fl-card { transform: rotateY(180deg); }
+.fl-056 .fl-front { background: repeating-linear-gradient(45deg, #1d4ed8 0 12px, #1e40af 12px 24px); color: #ffffff; border: 2px solid #93c5fd; }
+.fl-056 .fl-back { background: linear-gradient(135deg, #fef08a, #f59e0b); color: #451a03; border: 2px solid #fef9c3; transform: rotateY(180deg); }
+.fl-056 .fl-back .f-badge { background: rgba(69, 26, 3, 0.14); border-color: rgba(69, 26, 3, 0.25); }
+
+/* .fl-057 Achievement Unlock */
+.fl-057 { perspective: 1000px; }
+.fl-057 .fl-card { transition: transform 0.8s cubic-bezier(0.34, 1.45, 0.64, 1); }
+.mode-hover .fl-057:hover .fl-card, .fl-057.is-flipped .fl-card { transform: rotateX(-180deg); }
+.fl-057 .fl-front { background: linear-gradient(135deg, #1e293b, #0f172a); color: #94a3b8; border: 1px solid #475569; }
+.fl-057 .fl-back { background: linear-gradient(135deg, #065f46, #047857 50%, #10b981); color: #ffffff; border: 1.5px solid #6ee7b7; transform: rotateX(180deg); }
+
+/* .fl-058 Loot Box Reveal */
+.fl-058 { perspective: 1050px; }
+.fl-058 .fl-card { transition: transform 0.9s cubic-bezier(0.34, 1.55, 0.64, 1); }
+.mode-hover .fl-058:hover .fl-card, .fl-058.is-flipped .fl-card { transform: rotate3d(1, 1, 0, 180deg); }
+.fl-058 .fl-front { background: linear-gradient(135deg, #3b0764, #7e22ce); color: #f3e8ff; border: 2px solid #c084fc; }
+.fl-058 .fl-back { background: linear-gradient(135deg, #b45309, #f59e0b 55%, #fde047); color: #451a03; border: 2px solid #fef9c3; transform: rotate3d(1, 1, 0, 180deg); }
+.fl-058 .fl-back .f-badge, .fl-058 .fl-back .f-kv { background: rgba(69, 26, 3, 0.14); border-color: rgba(69, 26, 3, 0.2); }
+
+/* .fl-059 Dice Roll Face */
+.fl-059 { perspective: 900px; }
+.fl-059 .fl-card { transition: transform 0.85s cubic-bezier(0.25, 1.4, 0.5, 1); }
+.mode-hover .fl-059:hover .fl-card, .fl-059.is-flipped .fl-card { transform: rotateY(540deg); }
+.fl-059 .fl-front { background: #dc2626; color: #ffffff; border: 2px solid #fca5a5; }
+.fl-059 .fl-back { background: #f8fafc; color: #0f172a; border: 2px solid #cbd5e1; transform: rotateY(180deg); }
+.fl-059 .fl-back .f-badge { background: #fee2e2; color: #b91c1c; border-color: #fca5a5; }
+
+/* .fl-060 Quest Briefing */
+.fl-060 { perspective: 1100px; }
+.fl-060 .fl-card { transform-origin: center top; transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1); }
+.mode-hover .fl-060:hover .fl-card, .fl-060.is-flipped .fl-card { transform: translateY(100%) rotateX(-180deg); }
+.fl-060 .fl-front { background: linear-gradient(160deg, #3f2e18, #5c4020); color: #fef3c7; border: 2px solid #d97706; }
+.fl-060 .fl-back { background: linear-gradient(160deg, #1c1917, #292524); color: #fde68a; border: 2px solid #fbbf24; transform: rotateX(180deg); }
+
+/* ==========================================================================
+   CATEGORY 7: EDUCATION & FLASHCARDS (.fl-061 .. .fl-070)
+   ========================================================================== */
+
+/* .fl-061 Physics Formula / Proof */
+.fl-061 { perspective: 1000px; }
+.fl-061 .fl-card { transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1); }
+.mode-hover .fl-061:hover .fl-card, .fl-061.is-flipped .fl-card { transform: rotateY(180deg); }
+.fl-061 .fl-front { background: linear-gradient(145deg, #0f172a, #1e3a8a); color: #eff6ff; border: 1px solid #60a5fa; }
+.fl-061 .fl-back { background: #0c192c; color: #bfdbfe; border: 1px solid #3b82f6; transform: rotateY(180deg); }
+
+/* .fl-062 Algorithm / Big-O */
+.fl-062 { perspective: 1000px; }
+.fl-062 .fl-card { transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1); }
+.mode-hover .fl-062:hover .fl-card, .fl-062.is-flipped .fl-card { transform: rotateX(180deg); }
+.fl-062 .fl-front { background: linear-gradient(145deg, #1e1b4b, #3730a3); color: #eef2ff; border: 1px solid #818cf8; }
+.fl-062 .fl-back { background: #0f172a; color: #a5b4fc; border: 1px solid #6366f1; transform: rotateX(180deg); }
+
+/* .fl-063 Language Flashcard */
+.fl-063 { perspective: 950px; }
+.fl-063 .fl-card { transition: transform 0.68s cubic-bezier(0.34, 1.3, 0.64, 1); }
+.mode-hover .fl-063:hover .fl-card, .fl-063.is-flipped .fl-card { transform: rotateY(-180deg); }
+.fl-063 .fl-front { background: linear-gradient(145deg, #be123c, #e11d48); color: #fff1f2; border: 1px solid #fda4af; }
+.fl-063 .fl-back { background: #fff1f2; color: #881337; border: 1px solid #fb7185; transform: rotateY(180deg); }
+.fl-063 .fl-back .f-badge, .fl-063 .fl-back .f-kv { background: rgba(136, 19, 55, 0.1); border-color: rgba(136, 19, 55, 0.2); }
+.fl-063 .fl-back .f-foot { border-top-color: rgba(136, 19, 55, 0.2); }
+
+/* .fl-064 Periodic Element */
+.fl-064 { perspective: 1000px; }
+.fl-064 .fl-card { transition: transform 0.76s cubic-bezier(0.22, 1, 0.36, 1); }
+.mode-hover .fl-064:hover .fl-card, .fl-064.is-flipped .fl-card { transform: rotateY(180deg); }
+.fl-064 .fl-front { background: linear-gradient(145deg, #065f46, #0d9488); color: #f0fdfa; border: 2px solid #5eead4; }
+.fl-064 .fl-back { background: #042f2e; color: #99f6e4; border: 2px solid #2dd4bf; transform: rotateY(180deg); }
+
+/* .fl-065 Math Theorem */
+.fl-065 { perspective: 1050px; }
+.fl-065 .fl-card { transition: transform 0.78s cubic-bezier(0.22, 1, 0.36, 1); }
+.mode-hover .fl-065:hover .fl-card, .fl-065.is-flipped .fl-card { transform: rotate3d(1, 1, 0, 180deg); }
+.fl-065 .fl-front { background: linear-gradient(150deg, #1e293b, #0f172a); color: #f8fafc; border: 1px solid #38bdf8; }
+.fl-065 .fl-back { background: linear-gradient(150deg, #082f49, #0c4a6e); color: #e0f2fe; border: 1px solid #7dd3fc; transform: rotate3d(1, 1, 0, 180deg); }
+
+/* .fl-066 Music Chord Chart */
+.fl-066 { perspective: 1000px; }
+.fl-066 .fl-card { transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1); }
+.mode-hover .fl-066:hover .fl-card, .fl-066.is-flipped .fl-card { transform: rotateY(180deg); }
+.fl-066 .fl-front { background: linear-gradient(145deg, #431407, #9a3412); color: #ffedd5; border: 1px solid #fb923c; }
+.fl-066 .fl-back { background: #1c1917; color: #fed7aa; border: 1px solid #f97316; transform: rotateY(180deg); }
+
+/* .fl-067 History Date / Event */
+.fl-067 { perspective: 1100px; }
+.fl-067 .fl-card { transform-origin: left center; transition: transform 0.86s cubic-bezier(0.22, 1, 0.36, 1); }
+.mode-hover .fl-067:hover .fl-card, .fl-067.is-flipped .fl-card { transform: translateX(100%) rotateY(-180deg); }
+.fl-067 .fl-front { background: linear-gradient(155deg, #fef3c7, #fde68a); color: #451a03; border: 1px solid #d97706; }
+.fl-067 .fl-front .f-badge { background: rgba(69, 26, 3, 0.12); border-color: rgba(69, 26, 3, 0.25); }
+.fl-067 .fl-front .f-foot { border-top-color: rgba(69, 26, 3, 0.2); }
+.fl-067 .fl-back { background: #292524; color: #fef3c7; border: 1px solid #f59e0b; transform: rotateY(180deg); }
+
+/* .fl-068 SQL Query / Output */
+.fl-068 { perspective: 950px; }
+.fl-068 .fl-card { transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1); }
+.mode-hover .fl-068:hover .fl-card, .fl-068.is-flipped .fl-card { transform: rotateX(-180deg); }
+.fl-068 .fl-front { background: #0b1120; color: #93c5fd; border: 1px solid #2563eb; }
+.fl-068 .fl-back { background: #0f172a; color: #86efac; border: 1px solid #16a34a; transform: rotateX(180deg); }
+
+/* .fl-069 Regex / Match */
+.fl-069 { perspective: 1000px; }
+.fl-069 .fl-card { transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1); }
+.mode-hover .fl-069:hover .fl-card, .fl-069.is-flipped .fl-card { transform: rotateY(180deg); }
+.fl-069 .fl-front { background: linear-gradient(145deg, #3b0764, #581c87); color: #f3e8ff; border: 1px solid #c084fc; }
+.fl-069 .fl-back { background: #1e1b4b; color: #e9d5ff; border: 1px solid #a855f7; transform: rotateY(180deg); }
+
+/* .fl-070 Shortcut Cheat Card */
+.fl-070 { perspective: 950px; }
+.fl-070 .fl-card { transition: transform 0.66s cubic-bezier(0.34, 1.35, 0.64, 1); }
+.mode-hover .fl-070:hover .fl-card, .fl-070.is-flipped .fl-card { transform: rotateY(-180deg); }
+.fl-070 .fl-front { background: linear-gradient(145deg, #18181b, #27272a); color: #f4f4f5; border: 1px solid #52525b; }
+.fl-070 .fl-back { background: linear-gradient(145deg, #1e293b, #334155); color: #f8fafc; border: 1px solid #94a3b8; transform: rotateY(180deg); }
+
+/* ==========================================================================
+   CATEGORY 8: EDITORIAL & MEDIA (.fl-071 .. .fl-080)
+   ========================================================================== */
+
+/* .fl-071 Magazine Cover / Lead */
+.fl-071 { perspective: 1100px; }
+.fl-071 .fl-card { transform-origin: left center; transition: transform 0.88s cubic-bezier(0.22, 1, 0.36, 1); }
+.mode-hover .fl-071:hover .fl-card, .fl-071.is-flipped .fl-card { transform: translateX(100%) rotateY(-180deg); }
+.fl-071 .fl-front { background: linear-gradient(155deg, #111827, #9f1239 75%, #e11d48); color: #ffffff; border: 1px solid rgba(255, 255, 255, 0.25); }
+.fl-071 .fl-back { background: #fafaf9; color: #1c1917; border: 1px solid #d6d3d1; transform: rotateY(180deg); }
+.fl-071 .fl-back .f-badge { background: #ffe4e6; color: #9f1239; border-color: #fda4af; }
+.fl-071 .fl-back .f-foot { border-top-color: #e7e5e4; }
+
+/* .fl-072 Movie Poster / Cast */
+.fl-072 { perspective: 1050px; }
+.fl-072 .fl-card { transition: transform 0.82s cubic-bezier(0.22, 1, 0.36, 1); }
+.mode-hover .fl-072:hover .fl-card, .fl-072.is-flipped .fl-card { transform: rotateY(180deg); }
+.fl-072 .fl-front { background: radial-gradient(circle at 50% 28%, #f59e0b, #7c2d12 45%, #09090b 80%); color: #fef3c7; border: 1px solid rgba(251, 191, 36, 0.4); }
+.fl-072 .fl-back { background: #09090b; color: #e4e4e7; border: 1px solid #f59e0b; transform: rotateY(180deg); }
+
+/* .fl-073 Podcast / Show Notes */
+.fl-073 { perspective: 1000px; }
+.fl-073 .fl-card { transition: transform 0.74s cubic-bezier(0.22, 1, 0.36, 1); }
+.mode-hover .fl-073:hover .fl-card, .fl-073.is-flipped .fl-card { transform: rotateX(180deg); }
+.fl-073 .fl-front { background: linear-gradient(135deg, #4c1d95, #9333ea 55%, #ec4899); color: #ffffff; border: 1px solid rgba(240, 171, 252, 0.35); }
+.fl-073 .fl-back { background: #1e1b4b; color: #f5d0fe; border: 1px solid #c084fc; transform: rotateX(180deg); }
+
+/* .fl-074 Recipe / Ingredients */
+.fl-074 { perspective: 1000px; }
+.fl-074 .fl-card { transition: transform 0.78s cubic-bezier(0.22, 1, 0.36, 1); }
+.mode-hover .fl-074:hover .fl-card, .fl-074.is-flipped .fl-card { transform: rotateY(-180deg); }
+.fl-074 .fl-front { background: linear-gradient(145deg, #ea580c, #f97316 60%, #fbbf24); color: #fff7ed; border: 1px solid rgba(255, 255, 255, 0.35); }
+.fl-074 .fl-back { background: #fffbeb; color: #451a03; border: 1px solid #f59e0b; transform: rotateY(180deg); }
+.fl-074 .fl-back .f-badge { background: #fed7aa; color: #9a3412; border-color: #fb923c; }
+.fl-074 .fl-back .f-list-item { border-bottom-color: #fde68a; }
+.fl-074 .fl-back .f-foot { border-top-color: #fde68a; }
+
+/* .fl-075 Travel Postcard / Stamp */
+.fl-075 { perspective: 1050px; }
+.fl-075 .fl-card { transition: transform 0.84s cubic-bezier(0.22, 1, 0.36, 1); }
+.mode-hover .fl-075:hover .fl-card, .fl-075.is-flipped .fl-card { transform: rotateY(180deg); }
+.fl-075 .fl-front { background: linear-gradient(160deg, #0369a1, #0ea5e9 50%, #f59e0b); color: #ffffff; border: 5px solid #ffffff; }
+.fl-075 .fl-back { background: #fefce8; color: #3f3f46; border: 5px solid #ffffff; transform: rotateY(180deg); }
+.fl-075 .fl-back .f-badge { background: #fee2e2; color: #991b1b; border-color: #f87171; }
+.fl-075 .fl-back .f-foot { border-top-color: #d4d4d8; }
+
+/* .fl-076 Quote / Author */
+.fl-076 { perspective: 1000px; }
+.fl-076 .fl-card { transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1); }
+.mode-hover .fl-076:hover .fl-card, .fl-076.is-flipped .fl-card { transform: rotate3d(1, -1, 0, 180deg); }
+.fl-076 .fl-front { background: linear-gradient(145deg, #18181b, #312e81); color: #f8fafc; border: 1px solid #6366f1; }
+.fl-076 .fl-back { background: linear-gradient(145deg, #1e1b4b, #0f172a); color: #c7d2fe; border: 1px solid #818cf8; transform: rotate3d(1, -1, 0, 180deg); }
+
+/* .fl-077 Gallery Art / Plaque */
+.fl-077 { perspective: 1100px; }
+.fl-077 .fl-card { transition: transform 0.88s cubic-bezier(0.22, 1, 0.36, 1); }
+.mode-hover .fl-077:hover .fl-card, .fl-077.is-flipped .fl-card { transform: rotateY(180deg); }
+.fl-077 .fl-front { background: conic-gradient(from 45deg at 60% 45%, #f59e0b, #ef4444, #6366f1, #06b6d4, #f59e0b); color: #ffffff; border: 6px solid #18181b; }
+.fl-077 .fl-back { background: #f8fafc; color: #0f172a; border: 6px solid #18181b; transform: rotateY(180deg); }
+.fl-077 .fl-back .f-badge { background: #e2e8f0; color: #0f172a; border-color: #cbd5e1; }
+.fl-077 .fl-back .f-foot { border-top-color: #cbd5e1; }
+
+/* .fl-078 Concert Ticket / Seat */
+.fl-078 { perspective: 1000px; }
+.fl-078 .fl-card { transition: transform 0.76s cubic-bezier(0.34, 1.35, 0.64, 1); }
+.mode-hover .fl-078:hover .fl-card, .fl-078.is-flipped .fl-card { transform: rotateX(-180deg); }
+.fl-078 .fl-front { background: linear-gradient(135deg, #09090b, #701a75 60%, #db2777); color: #fdf4ff; border: 2px dashed #f0abfc; }
+.fl-078 .fl-back { background: #18181b; color: #f5d0fe; border: 2px dashed #e879f9; transform: rotateX(180deg); }
+
+/* .fl-079 Museum Artifact */
+.fl-079 { perspective: 1050px; }
+.fl-079 .fl-card { transition: transform 0.86s cubic-bezier(0.22, 1, 0.36, 1); }
+.mode-hover .fl-079:hover .fl-card, .fl-079.is-flipped .fl-card { transform: rotateY(180deg); }
+.fl-079 .fl-front { background: linear-gradient(155deg, #292524, #44403c); color: #f5f5f4; border: 1px solid #a8a29e; }
+.fl-079 .fl-back { background: #1c1917; color: #e7e5e4; border: 1px solid #d6d3d1; transform: rotateY(180deg); }
+
+/* .fl-080 Polaroid Back-Note */
+.fl-080 { perspective: 1000px; }
+.fl-080 .fl-card { transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1); }
+.mode-hover .fl-080:hover .fl-card, .fl-080.is-flipped .fl-card { transform: rotateY(-180deg) rotateZ(-1.5deg); }
+.fl-080 .fl-front { background: #ffffff; color: #18181b; border-radius: 6px; padding: 10px 10px 14px; border: 1px solid #e4e4e7; }
+.fl-080 .fl-back { background: #f4f4f5; color: #27272a; border-radius: 6px; border: 1px solid #d4d4d8; transform: rotateY(180deg); }
+.fl-080 .fl-back .f-badge { background: #e4e4e7; color: #27272a; border-color: #d4d4d8; }
+.fl-080 .fl-back .f-foot { border-top-color: #d4d4d8; }
+
+/* ==========================================================================
+   CATEGORY 9: TACTILE & RETRO (.fl-081 .. .fl-090)
+   ========================================================================== */
+
+/* .fl-081 Neumorphic Soft Flip */
+.fl-081 { perspective: 1000px; }
+.fl-081 .fl-card { transition: transform 0.78s cubic-bezier(0.22, 1, 0.36, 1); }
+.mode-hover .fl-081:hover .fl-card, .fl-081.is-flipped .fl-card { transform: rotateY(180deg); }
+.fl-081 .fl-front { background: #e2e8f0; color: #1e293b; border-radius: 22px; box-shadow: 9px 9px 18px rgba(15, 23, 42, 0.32), -6px -6px 14px rgba(255, 255, 255, 0.45), inset 1px 1px 2px rgba(255, 255, 255, 0.8); }
+.fl-081 .fl-front .f-badge, .fl-081 .fl-front .f-kv { background: #cbd5e1; border-color: #94a3b8; color: #0f172a; }
+.fl-081 .fl-front .f-foot { border-top-color: #cbd5e1; }
+.fl-081 .fl-back { background: #1e293b; color: #e2e8f0; border-radius: 22px; box-shadow: inset 5px 5px 12px #0f172a, inset -5px -5px 12px #334155; transform: rotateY(180deg); }
+
+/* .fl-082 Claymorphic 3D */
+.fl-082 { perspective: 1000px; }
+.fl-082 .fl-card { transition: transform 0.82s cubic-bezier(0.34, 1.45, 0.64, 1); }
+.mode-hover .fl-082:hover .fl-card, .fl-082.is-flipped .fl-card { transform: rotateY(180deg) scale(1.02); }
+.fl-082 .fl-front { background: linear-gradient(145deg, #818cf8, #6366f1); color: #ffffff; border-radius: 28px; box-shadow: 0 18px 28px -8px rgba(79, 70, 229, 0.55), inset -6px -8px 14px rgba(49, 46, 129, 0.48), inset 6px 6px 12px rgba(255, 255, 255, 0.45); }
+.fl-082 .fl-back { background: linear-gradient(145deg, #f472b6, #ec4899); color: #ffffff; border-radius: 28px; box-shadow: 0 18px 28px -8px rgba(219, 39, 119, 0.55), inset -6px -8px 14px rgba(131, 24, 67, 0.45), inset 6px 6px 12px rgba(255, 255, 255, 0.45); transform: rotateY(180deg); }
+
+/* .fl-083 Brutalist Stark Card */
+.fl-083 { perspective: 900px; }
+.fl-083 .fl-card { transition: transform 0.52s cubic-bezier(0.2, 0, 0, 1); }
+.mode-hover .fl-083:hover .fl-card, .fl-083.is-flipped .fl-card { transform: rotateY(180deg); }
+.fl-083 .fl-front { background: #facc15; color: #09090b; border-radius: 2px; border: 3px solid #09090b; box-shadow: 7px 7px 0 #09090b; }
+.fl-083 .fl-front .f-badge, .fl-083 .fl-front .f-kv { background: #ffffff; color: #09090b; border: 2px solid #09090b; border-radius: 2px; }
+.fl-083 .fl-front .f-foot { border-top: 2px solid #09090b; }
+.fl-083 .fl-back { background: #ffffff; color: #09090b; border-radius: 2px; border: 3px solid #09090b; box-shadow: 7px 7px 0 #facc15; transform: rotateY(180deg); }
+.fl-083 .fl-back .f-badge, .fl-083 .fl-back .f-kv { background: #facc15; color: #09090b; border: 2px solid #09090b; border-radius: 2px; }
+.fl-083 .fl-back .f-foot { border-top: 2px solid #09090b; }
+
+/* .fl-084 Retro Pixel Card */
+.fl-084 { perspective: 900px; }
+.fl-084 .fl-card { transition: transform 0.65s steps(8, end); }
+.mode-hover .fl-084:hover .fl-card, .fl-084.is-flipped .fl-card { transform: rotateY(180deg); }
+.fl-084 .fl-front { background: #1e1b4b; color: #4ade80; border-radius: 0; border: 3px solid #4ade80; box-shadow: 0 0 0 3px #1e1b4b, 6px 6px 0 #052e16; font-family: var(--font-mono); }
+.fl-084 .fl-back { background: #090d16; color: #facc15; border-radius: 0; border: 3px solid #facc15; box-shadow: 0 0 0 3px #090d16, 6px 6px 0 #422006; font-family: var(--font-mono); transform: rotateY(180deg); }
+
+/* .fl-085 Blueprint Schematic */
+.fl-085 { perspective: 1050px; }
+.fl-085 .fl-card { transition: transform 0.78s cubic-bezier(0.22, 1, 0.36, 1); }
+.mode-hover .fl-085:hover .fl-card, .fl-085.is-flipped .fl-card { transform: rotateX(180deg); }
+.fl-085 .fl-front { background: linear-gradient(rgba(255, 255, 255, 0.11) 1px, transparent 1px) 0 0 / 16px 16px, linear-gradient(90deg, rgba(255, 255, 255, 0.11) 1px, transparent 1px) 0 0 / 16px 16px, #0c4a6e; color: #e0f2fe; border: 1.5px solid #7dd3fc; }
+.fl-085 .fl-back { background: linear-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px) 0 0 / 16px 16px, linear-gradient(90deg, rgba(255, 255, 255, 0.08) 1px, transparent 1px) 0 0 / 16px 16px, #082f49; color: #bae6fd; border: 1.5px solid #38bdf8; transform: rotateX(180deg); }
+
+/* .fl-086 Newspaper Clipping */
+.fl-086 { perspective: 1100px; }
+.fl-086 .fl-card { transform-origin: left center; transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1); }
+.mode-hover .fl-086:hover .fl-card, .fl-086.is-flipped .fl-card { transform: translateX(100%) rotateY(-180deg); }
+.fl-086 .fl-front { background: #f5f0e6; color: #1c1917; border-radius: 4px; border: 1px solid #a8a29e; font-family: Georgia, "Times New Roman", serif; }
+.fl-086 .fl-front .f-badge { background: #1c1917; color: #f5f0e6; border-radius: 2px; }
+.fl-086 .fl-front .f-foot { border-top: 2px double #44403c; }
+.fl-086 .fl-back { background: #ebe5d8; color: #1c1917; border-radius: 4px; border: 1px solid #78716c; font-family: Georgia, "Times New Roman", serif; transform: rotateY(180deg); }
+.fl-086 .fl-back .f-badge { background: #44403c; color: #f5f0e6; border-radius: 2px; }
+.fl-086 .fl-back .f-foot { border-top: 2px double #44403c; }
+
+/* .fl-087 Kraft Paper Tag */
+.fl-087 { perspective: 1000px; }
+.fl-087 .fl-card { transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1); }
+.mode-hover .fl-087:hover .fl-card, .fl-087.is-flipped .fl-card { transform: rotateY(-180deg); }
+.fl-087 .fl-front { background: repeating-linear-gradient(120deg, rgba(120, 53, 15, 0.06) 0 4px, transparent 4px 10px), #d6b68c; color: #3b2313; border: 2px dashed #7c4a21; }
+.fl-087 .fl-front .f-badge, .fl-087 .fl-front .f-kv { background: rgba(59, 35, 19, 0.12); border-color: rgba(59, 35, 19, 0.25); }
+.fl-087 .fl-front .f-foot { border-top-color: rgba(59, 35, 19, 0.25); }
+.fl-087 .fl-back { background: #c59f70; color: #2b180b; border: 2px dashed #7c4a21; transform: rotateY(180deg); }
+.fl-087 .fl-back .f-badge, .fl-087 .fl-back .f-kv { background: rgba(43, 24, 11, 0.12); border-color: rgba(43, 24, 11, 0.24); }
+.fl-087 .fl-back .f-foot { border-top-color: rgba(43, 24, 11, 0.24); }
+
+/* .fl-088 Woodgrain Plaque */
+.fl-088 { perspective: 1050px; }
+.fl-088 .fl-card { transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1); }
+.mode-hover .fl-088:hover .fl-card, .fl-088.is-flipped .fl-card { transform: rotateX(-180deg); }
+.fl-088 .fl-front { background: repeating-linear-gradient(92deg, rgba(0, 0, 0, 0.12) 0 6px, rgba(255, 255, 255, 0.04) 6px 14px), linear-gradient(145deg, #5c3317, #7c4722 50%, #4a2511); color: #fef3c7; border: 2px solid #b45309; }
+.fl-088 .fl-back { background: repeating-linear-gradient(88deg, rgba(0, 0, 0, 0.16) 0 8px, transparent 8px 16px), #3d1f0d; color: #fde68a; border: 2px solid #d97706; transform: rotateX(180deg); }
+
+/* .fl-089 Instant Film */
+.fl-089 { perspective: 1000px; }
+.fl-089 .fl-card { transition: transform 0.78s cubic-bezier(0.22, 1, 0.36, 1); }
+.mode-hover .fl-089:hover .fl-card, .fl-089.is-flipped .fl-card { transform: rotateY(180deg); }
+.fl-089 .fl-front { background: #18181b; color: #fafafa; border: 6px solid #e4e4e7; border-bottom-width: 22px; border-radius: 6px; }
+.fl-089 .fl-back { background: #27272a; color: #d4d4d8; border: 6px solid #d4d4d8; border-radius: 6px; transform: rotateY(180deg); }
+
+/* .fl-090 Cassette J-Card */
+.fl-090 { perspective: 1050px; }
+.fl-090 .fl-card { transform-origin: center bottom; transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1); }
+.mode-hover .fl-090:hover .fl-card, .fl-090.is-flipped .fl-card { transform: translateY(-100%) rotateX(180deg); }
+.fl-090 .fl-front { background: linear-gradient(180deg, #f97316 0 42px, #fef3c7 42px 100%); color: #1c1917; border: 2px solid #1c1917; }
+.fl-090 .fl-front .f-top { color: #ffffff; }
+.fl-090 .fl-front .f-kv { background: #fde68a; color: #1c1917; border-color: #d97706; }
+.fl-090 .fl-front .f-foot { border-top-color: #d6d3d1; }
+.fl-090 .fl-back { background: #18181b; color: #fdba74; border: 2px solid #f97316; transform: rotateX(180deg); }
+
+/* ==========================================================================
+   CATEGORY 10: KINETIC & MULTI-STAGE (.fl-091 .. .fl-100)
+   ========================================================================== */
+
+/* .fl-091 Split-Flap Departure Board */
+.fl-091 { perspective: 850px; }
+.fl-091 .fl-card { transition: transform 0.56s cubic-bezier(0.65, 0, 0.35, 1); }
+.mode-hover .fl-091:hover .fl-card, .fl-091.is-flipped .fl-card { transform: rotateX(-180deg); }
+.fl-091 .fl-front, .fl-091 .fl-back { background: linear-gradient(180deg, #1f2937 0 49.2%, #030712 49.2% 50.8%, #111827 50.8% 100%); color: #facc15; border: 1.5px solid #374151; font-family: var(--font-mono); }
+.fl-091 .fl-back { color: #4ade80; border-color: #22c55e; transform: rotateX(180deg); }
+
+/* .fl-092 Book Page Unfold */
+.fl-092 { perspective: 1300px; }
+.fl-092 .fl-card { transform-origin: left center; transition: transform 0.92s cubic-bezier(0.22, 1, 0.36, 1); }
+.mode-hover .fl-092:hover .fl-card, .fl-092.is-flipped .fl-card { transform: translateX(100%) rotateY(-180deg); }
+.fl-092 .fl-front { background: linear-gradient(90deg, #1e293b 0 12px, #f8fafc 12px 100%); color: #0f172a; padding-left: 22px; border: 1px solid #cbd5e1; }
+.fl-092 .fl-front .f-badge, .fl-092 .fl-front .f-kv { background: #e2e8f0; border-color: #cbd5e1; }
+.fl-092 .fl-front .f-foot { border-top-color: #cbd5e1; }
+.fl-092 .fl-back { background: linear-gradient(270deg, #1e293b 0 12px, #f1f5f9 12px 100%); color: #0f172a; padding-right: 22px; border: 1px solid #cbd5e1; transform: rotateY(180deg); }
+.fl-092 .fl-back .f-badge, .fl-092 .fl-back .f-kv { background: #dbeafe; color: #1e40af; border-color: #93c5fd; }
+.fl-092 .fl-back .f-foot { border-top-color: #cbd5e1; }
+
+/* .fl-093 Accordion Fold */
+.fl-093 { perspective: 900px; }
+.fl-093 .fl-card { transition: transform 0.86s cubic-bezier(0.45, 0, 0.15, 1); }
+.mode-hover .fl-093:hover .fl-card, .fl-093.is-flipped .fl-card { transform: scaleX(0.96) rotateY(180deg); }
+.fl-093 .fl-front { background: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.08) 0 48px, rgba(0, 0, 0, 0.14) 48px 96px), linear-gradient(135deg, #0f766e, #0284c7); color: #f0fdfa; border: 1px solid #5eead4; }
+.fl-093 .fl-back { background: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.07) 0 48px, rgba(0, 0, 0, 0.16) 48px 96px), linear-gradient(135deg, #1e1b4b, #4338ca); color: #e0e7ff; border: 1px solid #a5b4fc; transform: rotateY(180deg); }
+
+/* .fl-094 Cube 90° Turn */
+.fl-094 { perspective: 1000px; max-width: 260px; }
+.fl-094 .fl-card { transform: translateZ(-130px) rotateY(0deg); transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1); }
+.mode-hover .fl-094:hover .fl-card, .fl-094.is-flipped .fl-card { transform: translateZ(-130px) rotateY(-90deg); }
+.fl-094 .fl-front { background: linear-gradient(135deg, #4f46e5, #06b6d4); color: #ffffff; border: 1px solid rgba(255, 255, 255, 0.35); transform: rotateY(0deg) translateZ(130px); }
+.fl-094 .fl-back { background: linear-gradient(135deg, #0f172a, #1e1b4b); color: #67e8f9; border: 1px solid #22d3ee; transform: rotateY(90deg) translateZ(130px); }
+
+/* .fl-095 Peek-A-Boo Tilt */
+.fl-095 { perspective: 950px; }
+.fl-095 .fl-card { transform: rotateY(-10deg) rotateX(4deg); transition: transform 0.78s cubic-bezier(0.34, 1.4, 0.64, 1); }
+.mode-hover .fl-095:hover .fl-card, .fl-095.is-flipped .fl-card { transform: rotateY(180deg) rotateX(0deg); }
+.fl-095 .fl-front { background: linear-gradient(135deg, #be185d, #7c3aed); color: #fdf2f8; border: 1px solid #f472b6; }
+.fl-095 .fl-back { background: linear-gradient(135deg, #1e1b4b, #4c1d95); color: #fbcfe8; border: 1px solid #c084fc; transform: rotateY(180deg); }
+
+/* .fl-096 Glare Shine + Flip */
+.fl-096 { perspective: 1000px; }
+.fl-096 .fl-card { transition: transform 0.82s cubic-bezier(0.22, 1, 0.36, 1); }
+.mode-hover .fl-096:hover .fl-card, .fl-096.is-flipped .fl-card { transform: rotateY(180deg); }
+.fl-096 .fl-front { background: linear-gradient(135deg, #0f172a, #1d4ed8 55%, #0284c7); color: #ffffff; border: 1px solid rgba(125, 211, 252, 0.5); }
+.fl-096 .fl-front::after { content: ""; position: absolute; inset: -40%; background: linear-gradient(115deg, transparent 40%, rgba(255, 255, 255, 0.45) 50%, transparent 60%); transform: translateX(-65%); transition: transform 0.75s ease; pointer-events: none; }
+.mode-hover .fl-096:hover .fl-front::after, .fl-096.is-flipped .fl-front::after { transform: translateX(65%); }
+.fl-096 .fl-back { background: linear-gradient(135deg, #020617, #0c4a6e); color: #e0f2fe; border: 1px solid #38bdf8; transform: rotateY(180deg); }
+
+/* .fl-097 Spring Overshoot Flip */
+.fl-097 { perspective: 950px; }
+.fl-097 .fl-card { transition: transform 0.95s cubic-bezier(0.34, 1.56, 0.64, 1); }
+.mode-hover .fl-097:hover .fl-card, .fl-097.is-flipped .fl-card { transform: rotateY(180deg) scale(1.03); }
+.fl-097 .fl-front { background: linear-gradient(135deg, #059669, #10b981 55%, #34d399); color: #022c22; border: 1px solid #a7f3d0; }
+.fl-097 .fl-front .f-badge, .fl-097 .fl-front .f-kv { background: rgba(2, 44, 34, 0.14); border-color: rgba(2, 44, 34, 0.22); }
+.fl-097 .fl-back { background: linear-gradient(135deg, #022c22, #064e3b); color: #a7f3d0; border: 1px solid #34d399; transform: rotateY(180deg); }
+
+/* .fl-098 Curtain Peel */
+.fl-098 { perspective: 1100px; }
+.fl-098 .fl-card { transform-origin: right center; transition: transform 0.88s cubic-bezier(0.22, 1, 0.36, 1); }
+.mode-hover .fl-098:hover .fl-card, .fl-098.is-flipped .fl-card { transform: translateX(-100%) rotateY(180deg); }
+.fl-098 .fl-front { background: linear-gradient(135deg, #7f1d1d, #dc2626); color: #fef2f2; border-right: 5px solid #fca5a5; }
+.fl-098 .fl-back { background: linear-gradient(135deg, #18181b, #450a0a); color: #fecaca; border-left: 5px solid #f87171; transform: rotateY(180deg); }
+
+/* .fl-099 Swinging Tag */
+.fl-099 { perspective: 1000px; }
+.fl-099 .fl-card { transform-origin: center top; transition: transform 0.92s cubic-bezier(0.34, 1.48, 0.64, 1); }
+.mode-hover .fl-099:hover .fl-card, .fl-099.is-flipped .fl-card { transform: rotateY(180deg) rotateZ(2deg); }
+.fl-099 .fl-front { background: linear-gradient(160deg, #b45309, #f59e0b); color: #fffbeb; border: 1.5px solid #fde68a; }
+.fl-099 .fl-back { background: linear-gradient(160deg, #451a03, #78350f); color: #fef3c7; border: 1.5px solid #fbbf24; transform: rotateY(180deg); }
+
+/* .fl-100 Isometric Hover Flip */
+.fl-100 { perspective: 1150px; }
+.fl-100 .fl-card { transform: rotateX(14deg) rotateZ(-5deg); transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1); }
+.mode-hover .fl-100:hover .fl-card, .fl-100.is-flipped .fl-card { transform: rotateX(0deg) rotateZ(0deg) rotateY(180deg); }
+.fl-100 .fl-front { background: linear-gradient(135deg, #312e81, #6366f1 50%, #06b6d4); color: #ffffff; border: 1.5px solid rgba(165, 180, 252, 0.55); box-shadow: -10px 18px 28px -10px rgba(6, 182, 212, 0.45); }
+.fl-100 .fl-back { background: linear-gradient(135deg, #090d1a, #1e1b4b); color: #e0f2fe; border: 1.5px solid #38bdf8; transform: rotateY(180deg); box-shadow: 0 20px 36px -12px rgba(99, 102, 241, 0.5); }

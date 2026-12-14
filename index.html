@@ -1,154 +1,238 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>3D Card Flip Demo</title>
-  <style>
-    *,
-    *::before,
-    *::after {
-      box-sizing: border-box;
-    }
-
-    :root {
-      --bg-page: #12a;
-      --bg-shadow: #117;
-      --card-front-bg: #fa0;
-      --card-front-fg: #111827;
-      --card-back-bg: #0f1c5c;
-      --card-back-fg: #ffffff;
-      --card-accent: #fa0;
-      --focus-ring: #ffffff;
-    }
-
-    body {
-      margin: 0;
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
-      background-color: var(--bg-page);
-      color: #ffffff;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      padding: 2rem 1rem;
-    }
-
-    main {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 1.5rem;
-      text-align: center;
-    }
-
-    h1 {
-      margin: 0;
-      font-size: 1.5rem;
-      font-weight: 700;
-      letter-spacing: 0.02em;
-    }
-
-    .hint {
-      margin: 0;
-      font-size: 0.95rem;
-      color: #dbeafe;
-    }
-
-    .card-scene {
-      perspective: 900px;
-    }
-
-    .card {
-      position: relative;
-      width: 240px;
-      height: 340px;
-      border-radius: 20px;
-      cursor: pointer;
-      transform-style: preserve-3d;
-      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .card-scene:hover .card,
-    .card:focus,
-    .card:focus-visible {
-      transform: rotateY(180deg);
-    }
-
-    .card:focus-visible {
-      outline: 3px solid var(--focus-ring);
-      outline-offset: 8px;
-    }
-
-    .card-face {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 0.75rem;
-      padding: 1.5rem;
-      border-radius: 20px;
-      backface-visibility: hidden;
-      -webkit-backface-visibility: hidden;
-      box-shadow: 15px 15px 0 var(--bg-shadow);
-    }
-
-    .card-front {
-      background-color: var(--card-front-bg);
-      color: var(--card-front-fg);
-    }
-
-    .card-back {
-      background-color: var(--card-back-bg);
-      color: var(--card-back-fg);
-      border: 3px solid var(--card-accent);
-      transform: rotateY(180deg);
-    }
-
-    .card-label {
-      font-size: 0.75rem;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      opacity: 0.85;
-    }
-
-    .card-text {
-      margin: 0;
-      font-size: 1.25rem;
-      font-weight: 700;
-      line-height: 1.4;
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .card {
-        transition-duration: 0.01ms;
-      }
-    }
-  </style>
+  <meta name="description" content="100+ Unique 3D Card Flip & Interactive Flip UI Inventory — glass, fintech, dev, gaming, flashcard, editorial, and kinetic 3D flips with 1-click HTML/CSS copy.">
+  <meta name="theme-color" content="#0b0f19">
+  <title>Flip Studio — 100 Unique 3D Card Flip UI Inventory</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="flips.css">
 </head>
 <body>
-  <main>
-    <h1>3D Card Flip</h1>
-    <div class="card-scene">
-      <div
-        class="card"
-        tabindex="0"
-        role="group"
-        aria-label="3D flip card. Hover or focus to flip."
-      >
-        <div class="card-face card-front">
-          <span class="card-label">Front</span>
-          <p class="card-text">This is the front of the card</p>
+  <div class="ambient-bg" aria-hidden="true">
+    <span class="ambient-orb orb-1"></span>
+    <span class="ambient-orb orb-2"></span>
+    <span class="ambient-orb orb-3"></span>
+  </div>
+
+  <!-- Sticky Glassmorphic Top Bar -->
+  <header class="topbar" role="banner">
+    <div class="topbar-inner">
+      <a href="#top" class="brand" aria-label="Flip Studio Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <rect x="3" y="4" width="11" height="16" rx="2.5" stroke="currentColor" stroke-width="2"/>
+            <path d="M14 7.5L20 5.5V18.5L14 16.5" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M7 9.5H10M7 13H9.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand-copy">
+          <span class="brand-title">Flip Studio</span>
+          <span class="brand-pill">100 3D Flips</span>
+        </span>
+      </a>
+
+      <div class="search-wrap" role="search">
+        <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/>
+          <path d="M20 20L16.2 16.2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <input
+          id="search-input"
+          type="search"
+          class="search-input"
+          placeholder="Search 100 flips (e.g. hinge, glass, fintech, cube, tarot)…"
+          autocomplete="off"
+          aria-label="Search 3D flip cards"
+        >
+        <kbd class="search-kbd" aria-hidden="true">/</kbd>
+        <button id="search-clear" class="search-clear" type="button" aria-label="Clear search" hidden>&times;</button>
+      </div>
+
+      <div class="toolbar-controls">
+        <div class="segmented" role="group" aria-label="Flip trigger mode">
+          <button type="button" class="seg-btn is-active" id="mode-hover-btn" data-mode="hover" aria-pressed="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M5 3L19 12L12 13.5L9 20L5 3Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+            </svg>
+            <span>Hover</span>
+          </button>
+          <button type="button" class="seg-btn" id="mode-click-btn" data-mode="click" aria-pressed="false">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2"/>
+              <path d="M12 2V5M12 19V22M2 12H5M19 12H22" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <span>Click</span>
+          </button>
         </div>
-        <div class="card-face card-back">
-          <span class="card-label">Back</span>
-          <p class="card-text">This is the back of the card</p>
+
+        <button type="button" id="flip-all-btn" class="ctrl-btn" aria-pressed="false" title="Flip or reset all visible cards">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M17 2L21 6L17 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M3 11V9A4 4 0 0 1 7 5H21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <path d="M7 22L3 18L7 14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M21 13V15A4 4 0 0 1 17 19H3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <span id="flip-all-label">Flip All</span>
+        </button>
+
+        <button type="button" id="theme-toggle" class="icon-btn" aria-label="Switch to light mode" title="Toggle Dark / Light Mode">
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="12" cy="12" r="4.5" stroke="currentColor" stroke-width="2"/>
+            <path d="M12 2V4.5M12 19.5V22M4.93 4.93L6.7 6.7M17.3 17.3L19.07 19.07M2 12H4.5M19.5 12H22M4.93 19.07L6.7 17.3M17.3 6.7L19.07 4.93" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5A8.5 8.5 0 1 0 20.5 14.5Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="studio-main">
+    <!-- Hero Section -->
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="hero-content">
+        <div class="hero-eyebrow">
+          <span class="eyebrow-dot" aria-hidden="true"></span>
+          <span>Pure CSS3 3D Transforms · Zero Dependencies · Accessible</span>
+        </div>
+        <h1 id="hero-heading" class="hero-title">
+          100 Unique <span class="gradient-text">3D Card Flip</span> UI Designs
+        </h1>
+        <p class="hero-subtitle">
+          A curated studio inventory spanning glassmorphism, fintech passes, developer cards, product specs,
+          collectibles, flashcards, editorial layouts, retro textures, and multi-stage kinetic 3D physics — ready to copy in one click.
+        </p>
+
+        <div class="hero-meta">
+          <div class="stat-chip">
+            <strong id="stat-total">100</strong>
+            <span>Unique Styles</span>
+          </div>
+          <div class="stat-chip">
+            <strong>10</strong>
+            <span>Categories</span>
+          </div>
+          <div class="stat-chip">
+            <strong>0 KB</strong>
+            <span>External JS Libs</span>
+          </div>
+          <a href="Flip/flip.htm" class="legacy-link" target="_blank" rel="noopener noreferrer">
+            <span>Legacy 2018 Demo</span>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M7 17L17 7M17 7H9M17 7V15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Category Filter Pills & Live Status -->
+    <section class="filter-bar" aria-label="Category filters">
+      <div class="category-pills" id="category-pills" role="tablist" aria-label="Flip categories">
+        <!-- Populated dynamically by app.js -->
+      </div>
+      <div class="filter-status">
+        <p id="results-count" class="results-count" aria-live="polite">Showing 100 of 100 flips</p>
+        <p class="kbd-tip">
+          <span>Tip: Hover, click, or press</span>
+          <kbd>Enter</kbd> / <kbd>Space</kbd>
+          <span>on any card to flip</span>
+        </p>
+      </div>
+    </section>
+
+    <!-- 3D Flip Gallery Grid -->
+    <section class="gallery-section" aria-label="3D flip cards gallery">
+      <div id="flip-grid" class="flip-grid mode-hover">
+        <!-- 100 cards rendered by app.js -->
+      </div>
+
+      <div id="empty-state" class="empty-state" hidden>
+        <div class="empty-icon" aria-hidden="true">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none">
+            <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.8"/>
+            <path d="M20 20L16.2 16.2M8.5 11H13.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <h2>No matching flip designs</h2>
+        <p>Try a different keyword like <code>hinge</code>, <code>aurora</code>, <code>fintech</code>, <code>tarot</code>, or <code>cube</code>.</p>
+        <button type="button" id="reset-filters-btn" class="primary-btn">Reset Search &amp; Filters</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="studio-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <strong>Flip Studio</strong>
+        <span>· Built by Abhinav Jha with pure HTML5, CSS3 3D, and Vanilla ES6.</span>
+      </div>
+      <div class="footer-links">
+        <a href="Flip/flip.htm" target="_blank" rel="noopener noreferrer">Original 2018 Prototype</a>
+        <a href="https://github.com/aBITnav/flip" target="_blank" rel="noopener noreferrer">GitHub Repository</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Copy Code Modal -->
+  <div id="code-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <div class="modal-heading">
+          <span id="modal-badge" class="modal-id-badge">#001</span>
+          <div>
+            <h2 id="modal-title" class="modal-title">Card Title</h2>
+            <p id="modal-subtitle" class="modal-subtitle">Category · Kinetic Transform</p>
+          </div>
+        </div>
+        <button type="button" id="modal-close" class="icon-btn" aria-label="Close modal">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <div class="modal-preview-pane">
+          <div class="modal-preview-header">
+            <span>Live Interactive Preview</span>
+            <button type="button" id="modal-preview-flip" class="chip-btn">Flip Card</button>
+          </div>
+          <div id="modal-preview-stage" class="modal-preview-stage mode-hover"></div>
+          <p class="modal-preview-note">Standalone HTML &amp; CSS works out of the box with zero dependencies.</p>
+        </div>
+
+        <div class="modal-code-pane">
+          <div class="code-tabs" role="tablist" aria-label="Code snippets">
+            <button type="button" class="code-tab is-active" data-tab="combined" role="tab" aria-selected="true">Combined HTML + CSS</button>
+            <button type="button" class="code-tab" data-tab="html" role="tab" aria-selected="false">HTML</button>
+            <button type="button" class="code-tab" data-tab="css" role="tab" aria-selected="false">CSS</button>
+            <div class="code-actions">
+              <button type="button" id="copy-code-btn" class="primary-btn sm">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <rect x="9" y="9" width="11" height="11" rx="2" stroke="currentColor" stroke-width="2"/>
+                  <path d="M5 15H4A2 2 0 0 1 2 13V4A2 2 0 0 1 4 2H13A2 2 0 0 1 15 4V5" stroke="currentColor" stroke-width="2"/>
+                </svg>
+                <span id="copy-code-label">Copy Snippet</span>
+              </button>
+            </div>
+          </div>
+          <pre class="code-block"><code id="modal-code-output"></code></pre>
         </div>
       </div>
     </div>
-    <p class="hint">Hover or focus with Tab to flip the card.</p>
-  </main>
+  </div>
+
+  <!-- Live Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="flips-data.js"></script>
+  <script src="app.js"></script>
 </body>
 </html>
