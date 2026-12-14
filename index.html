@@ -3,14 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="100+ Unique 3D Card Flip & Interactive Flip UI Inventory — glass, fintech, dev, gaming, flashcard, editorial, and kinetic 3D flips with 1-click HTML/CSS copy.">
-  <meta name="theme-color" content="#0b0f19">
-  <title>Flip Studio — 100 Unique 3D Card Flip UI Inventory</title>
+  <meta name="description" content="1,000+ 3D Flip Cards &amp; Agentic Flip UI Studio — 100 handcrafted 3D archetypes × 10 design system skins across 10 real-world use cases including AI &amp; Agentic, with Drag-and-Drop Canvas, Multi-Format Export (HTML/React/Web Component/Agentic JSON), and llms.txt.">
+  <meta name="theme-color" content="#070b14">
+  <title>Flip Studio — 1,000+ 3D Flip Cards &amp; Agentic UI Studio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="flips.css">
+  <link rel="stylesheet" href="skins.css">
 </head>
 <body>
   <div class="ambient-bg" aria-hidden="true">
@@ -22,7 +23,7 @@
   <!-- Sticky Glassmorphic Top Bar -->
   <header class="topbar" role="banner">
     <div class="topbar-inner">
-      <a href="#top" class="brand" aria-label="Flip Studio Home">
+      <a href="#top" class="brand" id="brand-home" aria-label="Flip Studio Home">
         <span class="brand-mark" aria-hidden="true">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
             <rect x="3" y="4" width="11" height="16" rx="2.5" stroke="currentColor" stroke-width="2"/>
@@ -32,7 +33,7 @@
         </span>
         <span class="brand-copy">
           <span class="brand-title">Flip Studio</span>
-          <span class="brand-pill">100 3D Flips</span>
+          <span class="brand-pill" id="brand-pill-count">1,000 3D Flips</span>
         </span>
       </a>
 
@@ -45,9 +46,9 @@
           id="search-input"
           type="search"
           class="search-input"
-          placeholder="Search 100 flips (e.g. hinge, glass, fintech, cube, tarot)…"
+          placeholder="Search 1,000 flips (e.g. agent, rag, glass, brutalist, cube, cvv)…"
           autocomplete="off"
-          aria-label="Search 3D flip cards"
+          aria-label="Search 1,000 3D flip cards"
         >
         <kbd class="search-kbd" aria-hidden="true">/</kbd>
         <button id="search-clear" class="search-clear" type="button" aria-label="Clear search" hidden>&times;</button>
@@ -70,14 +71,25 @@
           </button>
         </div>
 
-        <button type="button" id="flip-all-btn" class="ctrl-btn" aria-pressed="false" title="Flip or reset all visible cards">
+        <button type="button" id="flip-all-btn" class="ctrl-btn" aria-pressed="false" title="Flip or reset all cards on current page">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
             <path d="M17 2L21 6L17 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
             <path d="M3 11V9A4 4 0 0 1 7 5H21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
             <path d="M7 22L3 18L7 14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
             <path d="M21 13V15A4 4 0 0 1 17 19H3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
           </svg>
-          <span id="flip-all-label">Flip All</span>
+          <span id="flip-all-label">Flip Page</span>
+        </button>
+
+        <button type="button" id="topbar-studio-btn" class="ctrl-btn studio-cta-btn" title="Open Drag & Drop Studio Canvas">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect x="3" y="3" width="8" height="8" rx="2" stroke="currentColor" stroke-width="2"/>
+            <rect x="13" y="3" width="8" height="8" rx="2" stroke="currentColor" stroke-width="2"/>
+            <rect x="3" y="13" width="8" height="8" rx="2" stroke="currentColor" stroke-width="2"/>
+            <path d="M17 13V21M13 17H21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <span>Canvas</span>
+          <span id="topbar-canvas-badge" class="badge-count">3</span>
         </button>
 
         <button type="button" id="theme-toggle" class="icon-btn" aria-label="Switch to light mode" title="Toggle Dark / Light Mode">
@@ -99,29 +111,40 @@
       <div class="hero-content">
         <div class="hero-eyebrow">
           <span class="eyebrow-dot" aria-hidden="true"></span>
-          <span>Pure CSS3 3D Transforms · Zero Dependencies · Accessible</span>
+          <span>100 3D Archetypes × 10 Design Skins × 10 Domains · AI &amp; Agentic Ready</span>
         </div>
         <h1 id="hero-heading" class="hero-title">
-          100 Unique <span class="gradient-text">3D Card Flip</span> UI Designs
+          1,000 Unique <span class="gradient-text">3D Flip Cards</span> &amp; Agentic UI Studio
         </h1>
         <p class="hero-subtitle">
-          A curated studio inventory spanning glassmorphism, fintech passes, developer cards, product specs,
-          collectibles, flashcards, editorial layouts, retro textures, and multi-stage kinetic 3D physics — ready to copy in one click.
+          Every handcrafted CSS3 3D flip engine paired with 10 design system skins and 10 real-world domains —
+          from <strong>AI &amp; Agentic</strong> prompt/eval &amp; RAG citation cards to Fintech, Dev, Commerce &amp; Gaming.
+          Drag cards onto the live Canvas Studio or export as HTML, React, Web Component, or Agentic JSON.
         </p>
 
         <div class="hero-meta">
           <div class="stat-chip">
-            <strong id="stat-total">100</strong>
+            <strong id="stat-total">1,000</strong>
             <span>Unique Styles</span>
           </div>
           <div class="stat-chip">
-            <strong>10</strong>
-            <span>Categories</span>
+            <strong>100</strong>
+            <span>3D Archetypes</span>
           </div>
           <div class="stat-chip">
-            <strong>0 KB</strong>
-            <span>External JS Libs</span>
+            <strong>10</strong>
+            <span>Design Skins</span>
           </div>
+          <div class="stat-chip">
+            <strong>10</strong>
+            <span>Use Cases</span>
+          </div>
+          <a href="llms.txt" class="legacy-link" target="_blank" rel="noopener noreferrer">
+            <span>llms.txt</span>
+          </a>
+          <a href="catalog.json" class="legacy-link" target="_blank" rel="noopener noreferrer">
+            <span>catalog.json</span>
+          </a>
           <a href="Flip/flip.htm" class="legacy-link" target="_blank" rel="noopener noreferrer">
             <span>Legacy 2018 Demo</span>
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -132,63 +155,328 @@
       </div>
     </section>
 
-    <!-- Category Filter Pills & Live Status -->
-    <section class="filter-bar" aria-label="Category filters">
-      <div class="category-pills" id="category-pills" role="tablist" aria-label="Flip categories">
-        <!-- Populated dynamically by app.js -->
-      </div>
-      <div class="filter-status">
-        <p id="results-count" class="results-count" aria-live="polite">Showing 100 of 100 flips</p>
-        <p class="kbd-tip">
-          <span>Tip: Hover, click, or press</span>
-          <kbd>Enter</kbd> / <kbd>Space</kbd>
-          <span>on any card to flip</span>
-        </p>
-      </div>
-    </section>
+    <!-- Primary Studio View Switcher -->
+    <nav class="studio-view-nav" role="tablist" aria-label="Studio workspace views">
+      <button type="button" class="view-tab is-active" id="tab-gallery" data-view="gallery" role="tab" aria-selected="true" aria-controls="view-gallery">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect x="3" y="3" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="2"/>
+          <rect x="14" y="3" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="2"/>
+          <rect x="3" y="14" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="2"/>
+          <rect x="14" y="14" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="2"/>
+        </svg>
+        <span>Browse 1,000 Gallery</span>
+      </button>
 
-    <!-- 3D Flip Gallery Grid -->
-    <section class="gallery-section" aria-label="3D flip cards gallery">
-      <div id="flip-grid" class="flip-grid mode-hover">
-        <!-- 100 cards rendered by app.js -->
-      </div>
+      <button type="button" class="view-tab" id="tab-studio" data-view="studio" role="tab" aria-selected="false" aria-controls="view-studio">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M4 5A2 2 0 0 1 6 3H18A2 2 0 0 1 20 5V19A2 2 0 0 1 18 21H6A2 2 0 0 1 4 19V5Z" stroke="currentColor" stroke-width="2"/>
+          <path d="M9 8H15M9 12H15M9 16H12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <span>Drag &amp; Drop Canvas</span>
+        <span class="tab-pill" id="studio-tab-count">3</span>
+      </button>
 
-      <div id="empty-state" class="empty-state" hidden>
-        <div class="empty-icon" aria-hidden="true">
-          <svg width="40" height="40" viewBox="0 0 24 24" fill="none">
-            <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.8"/>
-            <path d="M20 20L16.2 16.2M8.5 11H13.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-          </svg>
+      <button type="button" class="view-tab" id="tab-agentic" data-view="agentic" role="tab" aria-selected="false" aria-controls="view-agentic">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M12 3L20 7.5V16.5L12 21L4 16.5V7.5L12 3Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M12 12L20 7.5M12 12V21M12 12L4 7.5" stroke="currentColor" stroke-width="1.8"/>
+        </svg>
+        <span>Agentic API / llms.txt</span>
+      </button>
+    </nav>
+
+    <!-- ====================================================================
+         VIEW 1: BROWSE 1,000 GALLERY
+         ==================================================================== -->
+    <div id="view-gallery" class="studio-view" role="tabpanel" aria-labelledby="tab-gallery">
+      <!-- Multi-Facet Filter Panel -->
+      <section class="filter-panel" aria-label="Filter 1,000 flip cards">
+        <div class="filter-group">
+          <div class="filter-label-row">
+            <span class="filter-group-label">Use Case Domain (10)</span>
+            <button type="button" id="clear-all-filters" class="link-btn" hidden>Reset All Filters</button>
+          </div>
+          <div class="filter-pills" id="usecase-pills" role="tablist" aria-label="Use case domains"></div>
         </div>
-        <h2>No matching flip designs</h2>
-        <p>Try a different keyword like <code>hinge</code>, <code>aurora</code>, <code>fintech</code>, <code>tarot</code>, or <code>cube</code>.</p>
-        <button type="button" id="reset-filters-btn" class="primary-btn">Reset Search &amp; Filters</button>
+
+        <div class="filter-group">
+          <span class="filter-group-label">Design System Skin (10)</span>
+          <div class="filter-pills" id="skin-pills" role="tablist" aria-label="Design system skins"></div>
+        </div>
+
+        <div class="filter-group">
+          <span class="filter-group-label">3D Flip Category (10)</span>
+          <div class="filter-pills" id="category-pills" role="tablist" aria-label="3D flip categories"></div>
+        </div>
+
+        <div class="filter-status">
+          <p id="results-count" class="results-count" aria-live="polite">Showing 1–36 of 1,000 styles</p>
+          <p class="kbd-tip">
+            <span>Drag any card to the Drop Dock or press</span>
+            <kbd>Enter</kbd> / <kbd>Space</kbd>
+            <span>to flip</span>
+          </p>
+        </div>
+      </section>
+
+      <!-- 3D Flip Gallery Grid (Paginated 36/page + IntersectionObserver) -->
+      <section class="gallery-section" aria-label="3D flip cards gallery">
+        <div id="flip-grid" class="flip-grid mode-hover"></div>
+
+        <div id="empty-state" class="empty-state" hidden>
+          <div class="empty-icon" aria-hidden="true">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none">
+              <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.8"/>
+              <path d="M20 20L16.2 16.2M8.5 11H13.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <h2>No matching 3D flip styles</h2>
+          <p>Try keywords like <code>agent</code>, <code>rag</code>, <code>eval</code>, <code>glass</code>, <code>brutalist</code>, or <code>cube</code>.</p>
+          <button type="button" id="reset-filters-btn" class="primary-btn">Reset Search &amp; Filters</button>
+        </div>
+
+        <!-- Pagination + Load More Controls -->
+        <nav id="pagination-bar" class="pagination-bar" aria-label="Gallery pagination">
+          <div class="pagination-info" id="pagination-info">Page 1 of 28 · 36 per page</div>
+          <div class="pagination-controls">
+            <button type="button" id="page-prev-btn" class="ctrl-btn" disabled>&larr; Prev</button>
+            <div id="page-numbers" class="page-numbers"></div>
+            <button type="button" id="page-next-btn" class="ctrl-btn">Next &rarr;</button>
+          </div>
+          <button type="button" id="load-more-btn" class="primary-btn sm">Load +36 More</button>
+        </nav>
+      </section>
+    </div>
+
+    <!-- ====================================================================
+         VIEW 2: DRAG & DROP STUDIO CANVAS
+         ==================================================================== -->
+    <div id="view-studio" class="studio-view" role="tabpanel" aria-labelledby="tab-studio" hidden>
+      <div class="studio-workspace">
+        <!-- Left Palette: Drag or Click to Add -->
+        <aside class="studio-palette" aria-label="Component palette">
+          <div class="panel-head">
+            <h2>Component Palette</h2>
+            <span class="panel-sub">Drag onto stage or click +</span>
+          </div>
+          <div class="palette-filters">
+            <input type="search" id="palette-search" class="mini-input" placeholder="Filter 1,000 cards…" aria-label="Filter palette cards">
+            <div class="palette-selects">
+              <select id="palette-usecase" class="mini-select" aria-label="Palette use case filter"></select>
+              <select id="palette-skin" class="mini-select" aria-label="Palette skin filter"></select>
+            </div>
+          </div>
+          <div id="palette-list" class="palette-list"></div>
+        </aside>
+
+        <!-- Center Stage: Target App Frame + Reorderable Drop Canvas -->
+        <section class="studio-stage-col" aria-label="Live target app canvas">
+          <div class="stage-toolbar">
+            <div class="frame-switcher" role="group" aria-label="Target app frame">
+              <button type="button" class="frame-btn is-active" data-frame="agent">Agent Showcase Grid</button>
+              <button type="button" class="frame-btn" data-frame="pricing">Pricing Deck</button>
+              <button type="button" class="frame-btn" data-frame="flashcard">Flashcard Deck</button>
+              <button type="button" class="frame-btn" data-frame="portfolio">Portfolio Wall</button>
+            </div>
+            <div class="stage-actions">
+              <button type="button" id="canvas-flip-all-btn" class="chip-btn">Flip All</button>
+              <button type="button" id="canvas-preset-btn" class="chip-btn">Load Frame Preset</button>
+              <button type="button" id="canvas-clear-btn" class="chip-btn">Clear</button>
+              <button type="button" id="canvas-export-btn" class="primary-btn sm">&lt;/&gt; Export Canvas</button>
+            </div>
+          </div>
+
+          <div id="app-frame-shell" class="app-frame-shell frame-agent">
+            <div class="frame-chrome">
+              <div class="frame-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+              <div class="frame-title-bar">
+                <strong id="frame-chrome-title">AI Agent Workspace · Live Showcase Grid</strong>
+                <span id="frame-chrome-sub">Drop cards here · Drag cards to reorder · Click to inspect</span>
+              </div>
+              <span class="frame-live-pill">LIVE 3D</span>
+            </div>
+
+            <div id="canvas-dropzone" class="canvas-dropzone mode-hover" aria-label="Drop flip cards here">
+              <!-- Dropped cards rendered dynamically -->
+            </div>
+          </div>
+        </section>
+
+        <!-- Right Inspector: Live Property Tweaks -->
+        <aside class="studio-inspector" id="canvas-inspector" aria-label="Card property inspector">
+          <div class="panel-head">
+            <h2>Live Inspector</h2>
+            <span class="panel-sub" id="insp-card-ref">Select a card on canvas</span>
+          </div>
+
+          <div id="insp-empty" class="insp-empty">
+            <p>Click any card in the Canvas stage to customize its titles, design skin, accent glow, scale, and flip speed.</p>
+          </div>
+
+          <div id="insp-form" class="insp-form" hidden>
+            <label class="insp-field">
+              <span>Front Heading</span>
+              <input type="text" id="insp-front-title" class="mini-input" placeholder="Custom front title…">
+            </label>
+
+            <label class="insp-field">
+              <span>Back Heading</span>
+              <input type="text" id="insp-back-title" class="mini-input" placeholder="Custom back title…">
+            </label>
+
+            <label class="insp-field">
+              <span>Design Skin Override</span>
+              <select id="insp-skin" class="mini-select"></select>
+            </label>
+
+            <div class="insp-field">
+              <div class="insp-row-head">
+                <span>Accent Color</span>
+                <button type="button" id="insp-accent-reset" class="link-btn">Reset</button>
+              </div>
+              <div class="accent-swatches">
+                <input type="color" id="insp-accent" value="#6366f1" aria-label="Custom accent color">
+                <button type="button" class="swatch-dot" data-color="#6366f1" style="background:#6366f1" aria-label="Indigo"></button>
+                <button type="button" class="swatch-dot" data-color="#06b6d4" style="background:#06b6d4" aria-label="Cyan"></button>
+                <button type="button" class="swatch-dot" data-color="#ec4899" style="background:#ec4899" aria-label="Pink"></button>
+                <button type="button" class="swatch-dot" data-color="#10b981" style="background:#10b981" aria-label="Emerald"></button>
+                <button type="button" class="swatch-dot" data-color="#f59e0b" style="background:#f59e0b" aria-label="Amber"></button>
+              </div>
+            </div>
+
+            <label class="insp-field">
+              <div class="insp-row-head">
+                <span>Size Scale</span>
+                <strong id="insp-scale-val">1.00×</strong>
+              </div>
+              <input type="range" id="insp-scale" min="0.78" max="1.15" step="0.01" value="1">
+            </label>
+
+            <label class="insp-field">
+              <div class="insp-row-head">
+                <span>Flip Speed</span>
+                <strong id="insp-speed-val">0.72s</strong>
+              </div>
+              <input type="range" id="insp-speed" min="0.30" max="1.60" step="0.02" value="0.72">
+            </label>
+
+            <div class="insp-actions">
+              <button type="button" id="insp-flip-btn" class="chip-btn">Flip Card</button>
+              <button type="button" id="insp-export-btn" class="chip-btn">&lt;/&gt; Export Card</button>
+              <button type="button" id="insp-remove-btn" class="chip-btn danger-btn">Remove</button>
+            </div>
+          </div>
+        </aside>
       </div>
-    </section>
+    </div>
+
+    <!-- ====================================================================
+         VIEW 3: AGENTIC API & LLMS.TXT
+         ==================================================================== -->
+    <div id="view-agentic" class="studio-view" role="tabpanel" aria-labelledby="tab-agentic" hidden>
+      <section class="agentic-grid">
+        <div class="agentic-card">
+          <div class="agentic-card-head">
+            <span class="tile-id">PLUG &amp; PLAY</span>
+            <h2>AI Agent &amp; MCP Discovery</h2>
+          </div>
+          <p class="agentic-desc">
+            Point Antigravity, Claude Code, Cursor, or any autonomous coding agent to the static root endpoints below.
+            Zero API keys, zero build step — instant search across all 1,000 3D flip components.
+          </p>
+
+          <div class="endpoint-list">
+            <div class="endpoint-row">
+              <div>
+                <span class="endpoint-label">Agent Discovery Guide</span>
+                <code class="endpoint-url">https://abitnav.github.io/flip/llms.txt</code>
+              </div>
+              <button type="button" class="chip-btn copy-static-btn" data-copy="https://abitnav.github.io/flip/llms.txt">Copy URL</button>
+            </div>
+            <div class="endpoint-row">
+              <div>
+                <span class="endpoint-label">1,000-Component JSON Catalog</span>
+                <code class="endpoint-url">https://abitnav.github.io/flip/catalog.json</code>
+              </div>
+              <button type="button" class="chip-btn copy-static-btn" data-copy="https://abitnav.github.io/flip/catalog.json">Copy URL</button>
+            </div>
+            <div class="endpoint-row">
+              <div>
+                <span class="endpoint-label">Core 3D + Design Skins CSS</span>
+                <code class="endpoint-url">flips.css + skins.css</code>
+              </div>
+              <button type="button" class="chip-btn copy-static-btn" data-copy='<link rel="stylesheet" href="https://abitnav.github.io/flip/flips.css">\n<link rel="stylesheet" href="https://abitnav.github.io/flip/skins.css">'>Copy &lt;link&gt;</button>
+            </div>
+          </div>
+
+          <div class="agentic-prompt-box">
+            <div class="insp-row-head">
+              <strong>1-Click Agent Prompt (Paste into any Coding Agent)</strong>
+              <button type="button" id="copy-agent-prompt-btn" class="primary-btn sm">Copy Prompt</button>
+            </div>
+            <pre class="code-block compact"><code id="agent-global-prompt"></code></pre>
+          </div>
+        </div>
+
+        <div class="agentic-card">
+          <div class="agentic-card-head">
+            <span class="tile-id">LIVE QUERY</span>
+            <h2>Interactive catalog.json Explorer</h2>
+          </div>
+          <div class="agentic-filters">
+            <select id="api-usecase" class="mini-select" aria-label="API use case filter"></select>
+            <select id="api-skin" class="mini-select" aria-label="API skin filter"></select>
+            <button type="button" id="copy-api-json-btn" class="chip-btn">Copy Matching JSON</button>
+          </div>
+          <p class="agentic-desc" id="api-match-summary">Showing 10 matching components from catalog.json</p>
+          <pre class="code-block tall"><code id="api-json-preview"></code></pre>
+        </div>
+      </section>
+    </div>
   </main>
+
+  <!-- Floating Bottom Drop Zone Dock (visible in Gallery View) -->
+  <div id="drop-dock" class="drop-dock" aria-label="Drag and drop studio dock">
+    <div class="drop-dock-inner">
+      <div class="dock-left">
+        <span class="dock-pulse" aria-hidden="true"></span>
+        <div>
+          <strong>Drop Zone Dock</strong>
+          <span class="dock-hint" id="dock-hint">Drag any flip card here or click + Canvas</span>
+        </div>
+      </div>
+      <div id="dock-chips" class="dock-chips"></div>
+      <div class="dock-actions">
+        <button type="button" id="dock-open-studio" class="primary-btn sm">Open Studio Canvas &rarr;</button>
+        <button type="button" id="dock-export-deck" class="chip-btn">Export Deck</button>
+      </div>
+    </div>
+  </div>
 
   <footer class="studio-footer">
     <div class="footer-inner">
       <div class="footer-brand">
         <strong>Flip Studio</strong>
-        <span>· Built by Abhinav Jha with pure HTML5, CSS3 3D, and Vanilla ES6.</span>
+        <span>· 1,000+ 3D Flip Cards &amp; Agentic UI Studio · Pure HTML5, CSS3 3D &amp; Vanilla ES6 by Abhinav Jha.</span>
       </div>
       <div class="footer-links">
+        <a href="llms.txt" target="_blank" rel="noopener noreferrer">llms.txt</a>
+        <a href="catalog.json" target="_blank" rel="noopener noreferrer">catalog.json</a>
         <a href="Flip/flip.htm" target="_blank" rel="noopener noreferrer">Original 2018 Prototype</a>
         <a href="https://github.com/aBITnav/flip" target="_blank" rel="noopener noreferrer">GitHub Repository</a>
       </div>
     </div>
   </footer>
 
-  <!-- Copy Code Modal -->
+  <!-- Multi-Format & Agentic Export Modal (Card or Composed Canvas) -->
   <div id="code-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
     <div class="modal-sheet">
       <div class="modal-header">
         <div class="modal-heading">
-          <span id="modal-badge" class="modal-id-badge">#001</span>
+          <span id="modal-badge" class="modal-id-badge">#0001</span>
           <div>
             <h2 id="modal-title" class="modal-title">Card Title</h2>
-            <p id="modal-subtitle" class="modal-subtitle">Category · Kinetic Transform</p>
+            <p id="modal-subtitle" class="modal-subtitle">Use Case · Design Skin · Kinetic Transform</p>
           </div>
         </div>
         <button type="button" id="modal-close" class="icon-btn" aria-label="Close modal">
@@ -201,18 +489,22 @@
       <div class="modal-body">
         <div class="modal-preview-pane">
           <div class="modal-preview-header">
-            <span>Live Interactive Preview</span>
+            <span id="modal-preview-label">Live Interactive Preview</span>
             <button type="button" id="modal-preview-flip" class="chip-btn">Flip Card</button>
           </div>
           <div id="modal-preview-stage" class="modal-preview-stage mode-hover"></div>
-          <p class="modal-preview-note">Standalone HTML &amp; CSS works out of the box with zero dependencies.</p>
+          <div class="modal-preview-footer">
+            <button type="button" id="modal-add-canvas-btn" class="ctrl-btn">+ Add to Canvas Studio</button>
+            <p class="modal-preview-note" id="modal-preview-note">Zero-dependency HTML/CSS, React, Shadow DOM Web Component, or Agentic JSON.</p>
+          </div>
         </div>
 
         <div class="modal-code-pane">
-          <div class="code-tabs" role="tablist" aria-label="Code snippets">
-            <button type="button" class="code-tab is-active" data-tab="combined" role="tab" aria-selected="true">Combined HTML + CSS</button>
-            <button type="button" class="code-tab" data-tab="html" role="tab" aria-selected="false">HTML</button>
-            <button type="button" class="code-tab" data-tab="css" role="tab" aria-selected="false">CSS</button>
+          <div class="code-tabs" role="tablist" aria-label="Export format">
+            <button type="button" class="code-tab is-active" data-tab="html" role="tab" aria-selected="true">HTML + CSS</button>
+            <button type="button" class="code-tab" data-tab="react" role="tab" aria-selected="false">React / JSX</button>
+            <button type="button" class="code-tab" data-tab="webcomponent" role="tab" aria-selected="false">Web Component</button>
+            <button type="button" class="code-tab" data-tab="agentic" role="tab" aria-selected="false">Agentic JSON + Prompt</button>
             <div class="code-actions">
               <button type="button" id="copy-code-btn" class="primary-btn sm">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -233,6 +525,7 @@
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
   <script src="flips-data.js"></script>
+  <script src="catalog-engine.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

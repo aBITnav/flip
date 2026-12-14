@@ -1,0 +1,73 @@
+# Flip Studio — 1,000+ 3D Flip Cards & Agentic Flip UI Studio
+
+> Zero-dependency HTML5 + CSS3 3D + Vanilla ES6 component library containing 1,000 uniquely named, domain-ready 3D flip cards (100 handcrafted 3D flip archetypes × 10 design system skins × 10 real-world use cases including AI & Agentic).
+
+## Canonical Endpoints
+- Live Studio & Drag-and-Drop Canvas: https://abitnav.github.io/flip/
+- Machine-Readable Catalog (1,000 items): https://abitnav.github.io/flip/catalog.json
+- Core 3D Flip Engine CSS (100 archetypes `.fl-001`..`.fl-100`): https://abitnav.github.io/flip/flips.css
+- Design System Skins CSS (10 skins `.skin-*`): https://abitnav.github.io/flip/skins.css
+- Source Repository: https://github.com/aBITnav/flip
+
+## Architecture
+Every component in `catalog.json` combines:
+1. **Base 3D Flip Archetype** (`fl-001` – `fl-100`) across 10 kinetic categories:
+   - `directional` (Directional & Axis 3D: Y-flip, X-flip, diagonal `rotate3d`, 540° whirl, hinges, Z-lift)
+   - `glass` (Glass & Aurora: frosted acrylic, aurora mesh, prism, holographic foil)
+   - `fintech` (Fintech & Passes: titanium card, dynamic CVV, boarding pass, vault)
+   - `developer` (Developer & Tech: terminal bio, API key, code→output, architecture)
+   - `commerce` (Product & Commerce: sneaker specs, pricing toggle, watch calibre, floorplan)
+   - `gaming` (Gaming & Collectibles: RPG hero, foil TCG, tarot, chess, dice)
+   - `education` (Education & Flashcards: formulas, Big-O, kanji, periodic element, chords)
+   - `editorial` (Editorial & Media: magazine, vinyl, podcast waveform, polaroid)
+   - `tactile` (Tactile & Retro: neumorph, clay, brutalist, pixel steps(8), blueprint, cassette)
+   - `kinetic` (Kinetic & Multi-Stage: split-flap, book unfold, 90° 3D cube, curtain peel, isometric)
+2. **Design System Skin** (10 CSS modifier classes in `skins.css`):
+   - `.skin-material3`, `.skin-glass`, `.skin-neumorph`, `.skin-brutalist`, `.skin-cyber`, `.skin-minimal`, `.skin-clay`, `.skin-terminal`, `.skin-aurora`, `.skin-editorial`
+3. **Real-World Use Case Domain** (10 domains, 100 cards each):
+   - `ai-agentic` (Prompt ↔ Eval Score, Agent Spec ↔ Tool Permissions, RAG Chunk ↔ Citations, Workflow Node ↔ JSON Schema, Model Card ↔ Benchmarks, MCP Server ↔ OAuth Scopes, Guardrail ↔ Red-Team Audit, Memory Graph ↔ Recall, Router ↔ Handoff Trace, Tool Call ↔ Sandbox Diff)
+   - `saas-cloud`, `fintech-banking`, `developer-ide`, `ecommerce`, `media-audio`, `analytics-data`, `gaming-3d`, `mobile-os`, `editorial-brand`
+
+## Quick Integration (HTML + CSS)
+1. Load the two stylesheets (or extract a single archetype + skin rule from the Studio Export Modal):
+```html
+<link rel="stylesheet" href="https://abitnav.github.io/flip/flips.css">
+<link rel="stylesheet" href="https://abitnav.github.io/flip/skins.css">
+```
+2. Drop in any card using `cssClasses` from `catalog.json` (e.g. `fl-0001` -> `fl-scene fl-001 skin-material3`):
+```html
+<div class="fl-scene fl-001 skin-material3" tabindex="0" role="button" aria-pressed="false"
+     onclick="this.classList.toggle('is-flipped'); this.setAttribute('aria-pressed', this.classList.contains('is-flipped'));"
+     onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}">
+  <div class="fl-card">
+    <div class="fl-face fl-front"><!-- Front micro-UI --></div>
+    <div class="fl-face fl-back"><!-- Back micro-UI --></div>
+  </div>
+</div>
+```
+
+## Programmatic Discovery for AI Agents
+Fetch `https://abitnav.github.io/flip/catalog.json` and filter `items` by:
+- `id`: `"fl-0001"` .. `"fl-1000"`
+- `category`: one of the 10 3D categories
+- `skin`: one of the 10 design system skins
+- `useCase`: e.g. `"ai-agentic"`, `"fintech-banking"`, `"saas-cloud"`
+- `tags`: keyword array
+
+Example agent query (JS):
+```js
+const { items } = await fetch("https://abitnav.github.io/flip/catalog.json").then(r => r.json());
+const aiGlassCards = items.filter(i => i.useCase === "ai-agentic" && i.skin === "glass");
+```
+
+## Export Formats Supported in Flip Studio
+- **HTML + CSS**: Zero-dependency standalone snippet
+- **React / JSX**: Functional component with `flipped` / `onToggle` props
+- **Web Component**: Self-contained Shadow DOM Custom Element (`<eabhi-flip-XXXX>` / `<eabhi-flip-deck>`)
+- **Agentic JSON / Prompt Pack**: Structured component spec + ready-to-paste agent integration prompt
+
+## Accessibility & Performance Guarantees
+- Keyboard accessible (`tabindex="0"`, `role="button"`, `aria-pressed`, `Enter`/`Space` toggle)
+- Honors `@media (prefers-reduced-motion: reduce)`
+- Supports `data-offscreen="true"` animation pausing via `IntersectionObserver`
+- Zero external JS dependencies; pure static root on GitHub Pages

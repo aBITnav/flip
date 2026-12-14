@@ -1,49 +1,72 @@
-# Flip Studio — 100 Unique 3D Card Flip UI Inventory
+# Flip Studio — 1,000+ 3D Flip Cards & Agentic Flip UI Studio
 
-Live Demo: **[https://abitnav.github.io/flip/](https://abitnav.github.io/flip/)**
+Live Studio: **[https://abitnav.github.io/flip/](https://abitnav.github.io/flip/)**  
+Agent Discovery: **[llms.txt](https://abitnav.github.io/flip/llms.txt)** · **[catalog.json](https://abitnav.github.io/flip/catalog.json)**
 
-A zero-dependency, pure **HTML5 + CSS3 3D + Vanilla ES6** interactive showcase of **100 genuinely distinct 3D card flip designs** across 10 curated categories — complete with Dark/Light mode, live search, Hover/Click trigger switching, Flip All/Reset All, keyboard accessibility, and 1-click standalone HTML/CSS code copy.
+A zero-dependency, pure **HTML5 + CSS3 3D + Vanilla ES6** studio featuring **1,000 uniquely named, domain-ready 3D flip cards** — combining **100 handcrafted 3D flip archetypes** × **10 Design System Skins** across **10 real-world use cases** (including authentic **AI & Agentic** cards), complete with an interactive **Drag & Drop Studio Canvas**, **Multi-Format Export** (HTML+CSS, React JSX, Shadow DOM Web Components, Agentic JSON + Prompt), and AI-agent plug-and-play endpoints.
+
+---
 
 ## Highlights
 
-- **100 Unique 3D Flip Designs (`.fl-001` – `.fl-100`)**: Each card features bespoke front & back micro-UI layouts (custom inline SVGs, specs, badges, code snippets, receipts, boarding passes, charts) paired with distinct 3D transforms, origins, perspective depths, and easing curves.
-- **Material Design 3 + Glassmorphism Studio UI**: Dark Mode (default) & Light Mode persisted in `localStorage`, sticky glassmorphic toolbar, and responsive grid across desktop, tablet, and mobile.
-- **Interactive Controls**:
-  - Live instant search (`/` shortcut) across names, IDs, categories, kinetics, and tags.
-  - Category filter pills with live counts.
-  - **Hover / Click** trigger toggle (`localStorage` persisted).
-  - **Flip All / Reset All** action for visible cards.
-  - Full keyboard accessibility (`Tab`, `Enter`, `Space`, `aria-pressed`, `Escape`) plus `prefers-reduced-motion` support.
-- **1-Click Copy Code Modal**: Inspect a live interactive preview alongside standalone copyable **Combined HTML + CSS**, **HTML**, and **CSS** snippets.
-- **Zero Build Step**: Serves directly from `master` root (`/`) on GitHub Pages with zero external JavaScript libraries.
+- **1,000 Unique 3D Flip Components (`fl-0001` – `fl-1000`)**:
+  - **100 Handcrafted 3D Archetypes** (`.fl-001` – `.fl-100` preserved in [`flips.css`](flips.css)): Y-flip, X-flip, diagonal `rotate3d`, 540° whirl, door/trapdoor/drawbridge hinges, Z-lift, glass/aurora, fintech passes, dev terminals, product specs, RPG/tarot/chess, flashcards, retro pixel `steps(8)`, split-flap boards, 90° 3D cube, curtain peel, and isometric projections.
+  - **10 Design System Aesthetic Skins** ([`skins.css`](skins.css)): `.skin-material3`, `.skin-glass`, `.skin-neumorph`, `.skin-brutalist`, `.skin-cyber`, `.skin-minimal`, `.skin-clay`, `.skin-terminal`, `.skin-aurora`, and `.skin-editorial` — genuinely transforming card surface treatment, 3D border rim, shadow depth, typography, badges, and spring/motion curves.
+  - **10 Real-World Use Case Domains** (100 cards each): **AI & Agentic** (*Prompt ↔ Eval Score*, *Agent Spec ↔ Tool Permissions*, *RAG Chunk ↔ Citations*, *Workflow Node ↔ JSON Schema*, *Model Card ↔ Latency/Cost*, *MCP Server ↔ OAuth Scopes*, *Guardrail ↔ Red-Team Audit*, *Memory Graph ↔ Recall*, *Router ↔ Handoff Trace*, *Tool Call ↔ Sandbox Diff*), SaaS & Cloud, Fintech & Banking, Developer & IDE, E-Commerce, Media & Audio, Analytics & Data, Gaming & 3D, Mobile & OS, and Editorial & Brand.
+- **Silky 60fps Performance at 1,000+ Items**:
+  - Paginated gallery rendering **36 cards per page** (with clean Page Navigation + **Load +36 More**).
+  - Automatic `IntersectionObserver` pausing of offscreen animations & compositor layers (`data-offscreen="true"`).
+  - Seamless Dark Mode (default) & Light Mode toggle across every view, canvas frame, inspector, and export modal.
+- **Interactive Drag & Drop Studio Canvas**:
+  - Every gallery card is `draggable="true"` (HTML5 Drag & Drop API) and includes a 1-click **`+ Canvas`** button.
+  - Floating **Drop Zone Dock** in Gallery view plus a full 3-column **Drag & Drop Canvas** workspace.
+  - 4 switchable live target app frames: **Agent Showcase Grid**, **Pricing Comparison Deck**, **Interactive Flashcard Deck**, and **Portfolio Wall**.
+  - Drag-to-reorder dropped cards live, flip them in 3D, tweak Front/Back headings, Design Skin override, custom Accent Color, Size Scale, and Flip Speed in the **Live Inspector**, and export the entire composed deck!
+- **Multi-Format & Agentic Plug-and-Play Export (Every Card & Full Canvas)**:
+  1. **HTML + CSS** — Zero-dependency standalone snippet with exact extracted archetype + skin CSS.
+  2. **React / JSX** — Clean functional component with keyboard accessibility and flip state props.
+  3. **Web Component** — Self-contained Shadow DOM Custom Element (`<eabhi-flip-0001>` / `<eabhi-flip-deck>`).
+  4. **Agentic JSON + Prompt** — Structured component spec + 1-click copyable AI Agent prompt.
 
-## 10 Curated Categories (10 Designs Each)
+---
 
-| # | Category | Range | Highlights |
-|---|---|---|---|
-| 1 | **Directional & Axis 3D** | `fl-001` – `fl-010` | Horizontal Y, Vertical X, Diagonal `rotate3d`, 540° Spin, Left/Top/Bottom Hinges, Z-Lift, Corner Pivot |
-| 2 | **Glass & Aurora** | `fl-011` – `fl-020` | Frosted Acrylic, Aurora Mesh, Prism Iridescent, Smoked Obsidian, Crystal Ice, Liquid Neon, Holographic Foil |
-| 3 | **Fintech & Passes** | `fl-021` – `fl-030` | Titanium Metal Card, Crypto Vault, Dynamic CVV Reveal, Boarding Pass, VIP Loyalty, Stock Ticker, Gift Unwrap |
-| 4 | **Developer & Tech** | `fl-031` – `fl-040` | GitHub Badge, Terminal Bio, Tech Stack Matrix, API Key Reveal, Code → Output, System Architecture, Contact QR |
-| 5 | **Product & Commerce** | `fl-041` – `fl-050` | Sneaker Specs, Monthly/Annual Pricing, Gadget Specs, Hardcover Book, Vinyl Sleeve, Coffee Roast, Floorplan, Watch Calibre |
-| 6 | **Gaming & Collectibles** | `fl-051` – `fl-060` | RPG Hero Stats, Foil Trading Card, Tarot Arcana, Chess Mate-in-2, Trivia Q&A, Memory Tile, Achievement, Loot Box, Dice Roll |
-| 7 | **Education & Flashcards** | `fl-061` – `fl-070` | Relativity Formula, Merge Sort Big-O, Japanese Kanji, Gold Periodic Element, Euler’s Identity, Guitar Chord, SQL, Regex, Hotkeys |
-| 8 | **Editorial & Media** | `fl-071` – `fl-080` | Magazine Cover, Movie Poster, Podcast Waveform, Ramen Recipe, Kyoto Postcard, Quote/Author, Gallery Plaque, Concert Stub, Polaroid |
-| 9 | **Tactile & Retro** | `fl-081` – `fl-090` | Neumorphic Soft, Claymorphic 3D, Brutalist Stark, 8-Bit `steps(8)` Pixel, Blueprint CAD, Newspaper, Kraft Tag, Woodgrain, Cassette |
-| 10 | **Kinetic & Multi-Stage** | `fl-091` – `fl-100` | Split-Flap Departure Board, Book Page Unfold, Accordion Fold, True 90° 3D Cube, Peek-A-Boo Tilt, Glare Sweep, Spring Overshoot, Curtain Peel, Swinging Tag, Isometric Hover |
+## Agentic Plug-and-Play (`llms.txt` & `catalog.json`)
+
+AI coding agents (Antigravity, Claude Code, Cursor, Copilot) can discover and integrate any of the 1,000 components directly via URL:
+
+- **Discovery Guide**: `https://abitnav.github.io/flip/llms.txt`
+- **Machine-Readable Catalog (1,000 items, ~400 KB)**: `https://abitnav.github.io/flip/catalog.json`
+- **Stylesheets**: `https://abitnav.github.io/flip/flips.css` + `https://abitnav.github.io/flip/skins.css`
+
+Example prompt for any AI coding agent:
+
+```text
+Fetch https://abitnav.github.io/flip/catalog.json, pick an "ai-agentic" card with the "glass" skin,
+load flips.css and skins.css, and drop it into my workspace with keyboard Enter/Space flip support.
+```
+
+---
 
 ## Repository Structure
 
-- [`index.html`](index.html) — Semantic studio application shell, sticky toolbar, gallery grid, and Copy Code modal.
-- [`styles.css`](styles.css) — Material Design 3 + Glassmorphism UI theme tokens (Dark & Light) and responsive layout.
-- [`flips.css`](flips.css) — Core 3D flip engine, micro-UI primitives, and 100 unique `.fl-001` – `.fl-100` stylesheets.
-- [`flips-data.js`](flips-data.js) — Structured dataset for all 100 cards, categories, tags, and bespoke front/back HTML + inline SVGs.
-- [`app.js`](app.js) — Vanilla ES6 controller for filtering, search, theme/mode persistence, keyboard accessibility, and standalone snippet extraction.
-- [`Flip/flip.htm`](Flip/flip.htm) — Preserved original 2018 HTML/CSS 3D card flip prototype.
+| File | Purpose |
+|---|---|
+| [`index.html`](index.html) | Semantic studio shell: 1,000-card Gallery, Drag & Drop Canvas, Drop Zone Dock, Agentic API Explorer & Multi-Format Export Modal |
+| [`styles.css`](styles.css) | Material 3 + Glassmorphism UI theme tokens (Dark default & Light mode) and responsive layout |
+| [`flips.css`](flips.css) | Core 3D flip engine + all 100 handcrafted `.fl-001` – `.fl-100` archetype stylesheets |
+| [`skins.css`](skins.css) | 10 Design System Aesthetic Skins (`.skin-material3` .. `.skin-editorial`), live studio inspector hooks & `data-offscreen="true"` pause rules |
+| [`flips-data.js`](flips-data.js) | Original 100 handcrafted base archetypes, 10 categories & inline vector SVG art |
+| [`catalog-engine.js`](catalog-engine.js) | Deterministic 1,000-item catalog engine (`fl-0001` – `fl-1000`) & domain micro-UI blueprint renderer |
+| [`app.js`](app.js) | Vanilla ES6 controller for multi-facet search/filter, 36/page pagination, IntersectionObserver, Drag & Drop Canvas, Inspector & 4-format Export |
+| [`catalog.json`](catalog.json) | Compact machine-readable index of all 1,000 components for AI agents & tooling |
+| [`llms.txt`](llms.txt) | Clean agent discovery specification at repo root |
+| [`Flip/flip.htm`](Flip/flip.htm) | Preserved original 2018 HTML/CSS 3D card flip prototype |
+
+---
 
 ## Preview Locally
 
-Serve the repository with any static HTTP server:
+Zero build step required — serve the repository with any static HTTP server:
 
 ```bash
 python3 -m http.server 8000
