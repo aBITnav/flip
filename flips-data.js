@@ -1,3 +1,10 @@
+/*
+ * Copyright (c) 2018-2026 eAbhiSoft — Abhinav Jha (aBITnav)
+ * Licensed under the eAbhiSoft Public License v1.0 (EASL-1.0)
+ * SPDX-License-Identifier: LicenseRef-EASL-1.0
+ * https://abitnav.github.io/eAbhiSoft/license.html
+ */
+
 /* ==========================================================================
    Flip Studio — 100 Unique 3D Card Flip Inventory Data
    10 Curated Categories × 10 Bespoke Interactive Cards = 100 Unique Styles
