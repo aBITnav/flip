@@ -1,7 +1,7 @@
 # Flip Studio — 1,000+ 3D Flip Cards & Agentic Flip UI Studio
 
-Live Studio: **[https://abitnav.github.io/flip/](https://abitnav.github.io/flip/)**  
-Agent Discovery: **[llms.txt](https://abitnav.github.io/flip/llms.txt)** · **[catalog.json](https://abitnav.github.io/flip/catalog.json)**
+Live Studio: **[https://eabhisoft.github.io/flip/](https://eabhisoft.github.io/flip/)**  
+Agent Discovery: **[llms.txt](https://eabhisoft.github.io/flip/llms.txt)** · **[catalog.json](https://eabhisoft.github.io/flip/catalog.json)**
 
 A zero-dependency, pure **HTML5 + CSS3 3D + Vanilla ES6** studio featuring **1,000 uniquely named, domain-ready 3D flip cards** — combining **100 handcrafted 3D flip archetypes** × **10 Design System Skins** across **10 real-world use cases** (including authentic **AI & Agentic** cards), complete with an interactive **Drag & Drop Studio Canvas**, **Multi-Format Export** (HTML+CSS, React JSX, Shadow DOM Web Components, Agentic JSON + Prompt), and AI-agent plug-and-play endpoints.
 
@@ -34,14 +34,14 @@ A zero-dependency, pure **HTML5 + CSS3 3D + Vanilla ES6** studio featuring **1,0
 
 AI coding agents (Antigravity, Claude Code, Cursor, Copilot) can discover and integrate any of the 1,000 components directly via URL:
 
-- **Discovery Guide**: `https://abitnav.github.io/flip/llms.txt`
-- **Machine-Readable Catalog (1,000 items, ~400 KB)**: `https://abitnav.github.io/flip/catalog.json`
-- **Stylesheets**: `https://abitnav.github.io/flip/flips.css` + `https://abitnav.github.io/flip/skins.css`
+- **Discovery Guide**: `https://eabhisoft.github.io/flip/llms.txt`
+- **Machine-Readable Catalog (1,000 items, ~400 KB)**: `https://eabhisoft.github.io/flip/catalog.json`
+- **Stylesheets**: `https://eabhisoft.github.io/flip/flips.css` + `https://eabhisoft.github.io/flip/skins.css`
 
 Example prompt for any AI coding agent:
 
 ```text
-Fetch https://abitnav.github.io/flip/catalog.json, pick an "ai-agentic" card with the "glass" skin,
+Fetch https://eabhisoft.github.io/flip/catalog.json, pick an "ai-agentic" card with the "glass" skin,
 load flips.css and skins.css, and drop it into my workspace with keyboard Enter/Space flip support.
 ```
 
@@ -76,8 +76,8 @@ Then open `http://localhost:8000` in your browser.
 
 ## License & Copyright
 
-[![License: eAbhiSoft EASL-1.0](https://img.shields.io/badge/License-eAbhiSoft_EASL--1.0-6366f1?style=flat-square)](https://abitnav.github.io/eAbhiSoft/license.html)
+[![License: eAbhiSoft EASL-1.0](https://img.shields.io/badge/License-eAbhiSoft_EASL--1.0-6366f1?style=flat-square)](https://eabhisoft.github.io/eAbhiSoft/license.html)
 
-**Copyright © 2018–2026 [eAbhiSoft](https://abitnav.github.io/eAbhiSoft/) — Founded by [Abhinav Jha (`aBITnav`)](https://github.com/aBITnav)**
+**Copyright © 2018–2026 [eAbhiSoft](https://eabhisoft.github.io/eAbhiSoft/) — Founded by [Abhinav Jha (`aBITnav`)](https://github.com/aBITnav)**
 
-This project is an official artifact under the **eAbhiSoft** umbrella, licensed under the **[eAbhiSoft Public License v1.0 (`EASL-1.0`)](LICENSE)** (`LicenseRef-EASL-1.0`) — see [COPYRIGHT.md](COPYRIGHT.md), [NOTICE](NOTICE), and the [Interactive License Portal](https://abitnav.github.io/eAbhiSoft/license.html).
+This project is an official artifact under the **eAbhiSoft** umbrella, licensed under the **[eAbhiSoft Public License v1.0 (`EASL-1.0`)](LICENSE)** (`LicenseRef-EASL-1.0`) — see [COPYRIGHT.md](COPYRIGHT.md), [NOTICE](NOTICE), and the [Interactive License Portal](https://eabhisoft.github.io/eAbhiSoft/license.html).
