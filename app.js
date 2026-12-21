@@ -2,7 +2,7 @@
  * Copyright (c) 2018-2026 eAbhiSoft — Abhinav Jha (aBITnav)
  * Licensed under the eAbhiSoft Public License v1.0 (EASL-1.0)
  * SPDX-License-Identifier: LicenseRef-EASL-1.0
- * https://abitnav.github.io/eAbhiSoft/license.html
+ * https://eabhisoft.github.io/eAbhiSoft/license.html
  */
 
 /* ==========================================================================
@@ -22,7 +22,7 @@
   const THEME_KEY = "flip-studio-theme";
   const MODE_KEY = "flip-studio-mode";
   const PAGE_SIZE = 36;
-  const BASE_PAGES_URL = "https://abitnav.github.io/flip/";
+  const BASE_PAGES_URL = "https://eabhisoft.github.io/flip/";
 
   const categoryNameMap = new Map(CATEGORIES.map((c) => [c.id, c.name]));
   const skinMap = new Map(SKINS.map((s) => [s.id, s]));

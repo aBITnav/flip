@@ -3,11 +3,11 @@
 > Zero-dependency HTML5 + CSS3 3D + Vanilla ES6 component library containing 1,000 uniquely named, domain-ready 3D flip cards (100 handcrafted 3D flip archetypes × 10 design system skins × 10 real-world use cases including AI & Agentic).
 
 ## Canonical Endpoints
-- Live Studio & Drag-and-Drop Canvas: https://abitnav.github.io/flip/
-- Machine-Readable Catalog (1,000 items): https://abitnav.github.io/flip/catalog.json
-- Core 3D Flip Engine CSS (100 archetypes `.fl-001`..`.fl-100`): https://abitnav.github.io/flip/flips.css
-- Design System Skins CSS (10 skins `.skin-*`): https://abitnav.github.io/flip/skins.css
-- Source Repository: https://github.com/aBITnav/flip
+- Live Studio & Drag-and-Drop Canvas: https://eabhisoft.github.io/flip/
+- Machine-Readable Catalog (1,000 items): https://eabhisoft.github.io/flip/catalog.json
+- Core 3D Flip Engine CSS (100 archetypes `.fl-001`..`.fl-100`): https://eabhisoft.github.io/flip/flips.css
+- Design System Skins CSS (10 skins `.skin-*`): https://eabhisoft.github.io/flip/skins.css
+- Source Repository: https://github.com/eAbhiSoft/flip
 
 ## Architecture
 Every component in `catalog.json` combines:
@@ -31,8 +31,8 @@ Every component in `catalog.json` combines:
 ## Quick Integration (HTML + CSS)
 1. Load the two stylesheets (or extract a single archetype + skin rule from the Studio Export Modal):
 ```html
-<link rel="stylesheet" href="https://abitnav.github.io/flip/flips.css">
-<link rel="stylesheet" href="https://abitnav.github.io/flip/skins.css">
+<link rel="stylesheet" href="https://eabhisoft.github.io/flip/flips.css">
+<link rel="stylesheet" href="https://eabhisoft.github.io/flip/skins.css">
 ```
 2. Drop in any card using `cssClasses` from `catalog.json` (e.g. `fl-0001` -> `fl-scene fl-001 skin-material3`):
 ```html
@@ -47,7 +47,7 @@ Every component in `catalog.json` combines:
 ```
 
 ## Programmatic Discovery for AI Agents
-Fetch `https://abitnav.github.io/flip/catalog.json` and filter `items` by:
+Fetch `https://eabhisoft.github.io/flip/catalog.json` and filter `items` by:
 - `id`: `"fl-0001"` .. `"fl-1000"`
 - `category`: one of the 10 3D categories
 - `skin`: one of the 10 design system skins
@@ -56,7 +56,7 @@ Fetch `https://abitnav.github.io/flip/catalog.json` and filter `items` by:
 
 Example agent query (JS):
 ```js
-const { items } = await fetch("https://abitnav.github.io/flip/catalog.json").then(r => r.json());
+const { items } = await fetch("https://eabhisoft.github.io/flip/catalog.json").then(r => r.json());
 const aiGlassCards = items.filter(i => i.useCase === "ai-agentic" && i.skin === "glass");
 ```
 
