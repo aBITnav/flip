@@ -74,6 +74,10 @@ python3 -m http.server 8000
 
 Then open `http://localhost:8000` in your browser.
 
-## License
+## License & Copyright
 
-This project is licensed under the [MIT License](LICENSE).
+[![License: eAbhiSoft EASL-1.0](https://img.shields.io/badge/License-eAbhiSoft_EASL--1.0-6366f1?style=flat-square)](https://abitnav.github.io/eAbhiSoft/license.html)
+
+**Copyright © 2018–2026 [eAbhiSoft](https://abitnav.github.io/eAbhiSoft/) — Founded by [Abhinav Jha (`aBITnav`)](https://github.com/aBITnav)**
+
+This project is an official artifact under the **eAbhiSoft** umbrella, licensed under the **[eAbhiSoft Public License v1.0 (`EASL-1.0`)](LICENSE)** (`LicenseRef-EASL-1.0`) — see [COPYRIGHT.md](COPYRIGHT.md), [NOTICE](NOTICE), and the [Interactive License Portal](https://abitnav.github.io/eAbhiSoft/license.html).
